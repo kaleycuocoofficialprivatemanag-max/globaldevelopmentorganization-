@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Development Organization | Beneficiary Aid &amp; Relief Portal</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        gdo: {
+                            navy: '#0D3566',
+                            navyDark: '#0A192F',
+                            navySlate: '#142B44',
+                            teal: '#168C83',
+                            tealLight: '#22B2AA',
+                            gold: '#E6B34B',
+                            goldHover: '#D4A130',
+                            bgLight: '#F8FAFC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gdo-bgLight text-slate-800 antialiased selection:bg-gdo-teal selection:text-white">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-md w-full px-4">
+        <div class="bg-gdo-navyDark text-white border-l-4 border-gdo-gold rounded-xl shadow-2xl p-4 flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-full bg-gdo-teal/20 text-gdo-gold flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="flex-1">
+                <h4 id="toast-title" class="font-display font-bold text-sm text-white">Action Confirmed</h4>
+                <p id="toast-message" class="text-xs text-slate-300 mt-1 leading-relaxed">Your request has been processed.</p>
+            </div>
+            <button onclick="hideToast()" class="text-slate-400 hover:text-white p-1" aria-label="Close notification">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         1. STICKY NAVIGATION BAR
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3.5 group focus:outline-none" aria-label="Global Development Organization Home">
+                    <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="navLogoTitle">
+                        <title id="navLogoTitle">Global Development Organization Emblem</title>
+                        <path d="M 41 16.5 A 47 47 0 1 0 79 16.5" stroke="#0D3566" stroke-width="6.5" stroke-linecap="round"/>
+                        <path d="M 24 92 Q 60 112 96 92 L 24 92 Z" fill="#0D3566"/>
+                        <circle cx="60" cy="30" r="6.2" fill="#0D3566"/>
+                        <path d="M 43 32 C 50 40, 56 42, 60 42 C 64 42, 70 40, 77 32 C 76 52, 68 63, 60 72 C 52 63, 44 52, 43 32 Z" fill="#0D3566"/>
+                        <circle cx="37" cy="54" r="4.8" fill="#168C83"/>
+                        <path d="M 21 56 C 28 57, 33 61, 37 64 C 41 61, 44 57, 47 54 C 46 68, 43 78, 42 92 L 36 92 C 35 79, 32 67, 21 56 Z" fill="#168C83"/>
+                        <circle cx="83" cy="54" r="4.8" fill="#168C83"/>
+                        <path d="M 99 56 C 92 57, 87 61, 83 64 C 79 61, 76 57, 73 54 C 74 68, 77 78, 78 92 L 84 92 C 85 79, 88 67, 99 56 Z" fill="#168C83"/>
+                        <path d="M 49 92 A 11 11 0 0 1 71 92 Z" fill="#E6B34B"/>
+                        <g stroke="#E6B34B" stroke-width="2.4" stroke-linecap="round">
+                            <line x1="60" y1="77" x2="60" y2="71"/>
+                            <line x1="53.5" y1="79" x2="50.5" y2="74"/>
+                            <line x1="66.5" y1="79" x2="69.5" y2="74"/>
+                            <line x1="48" y1="84" x2="43.5" y2="81"/>
+                            <line x1="72" y1="84" x2="76.5" y2="81"/>
+                        </g>
+                    </svg>
+                    
+                    <div class="flex flex-col justify-center">
+                        <span class="font-display font-extrabold text-[11px] sm:text-xs tracking-[0.14em] text-gdo-navySlate leading-tight uppercase">GLOBAL</span>
+                        <span class="font-display font-extrabold text-sm sm:text-base tracking-[0.08em] text-gdo-navy leading-tight uppercase">DEVELOPMENT</span>
+                        <span class="font-display font-extrabold text-[11px] sm:text-xs tracking-[0.12em] text-gdo-navySlate leading-tight uppercase">ORGANIZATION</span>
+                        <span class="w-10 h-1 bg-gdo-gold rounded-full mt-1.5 transition-all duration-300 group-hover:w-16"></span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+                    <a href="#programs" class="hover:text-gdo-teal transition-colors py-2">Aid Programs</a>
+                    <a href="#fleet-catalog" class="hover:text-gdo-teal transition-colors py-2">2026 Fleet</a>
+                    <a href="#process" class="hover:text-gdo-teal transition-colors py-2">Eligibility &amp; Process</a>
+                    <a href="#hubs" class="hover:text-gdo-teal transition-colors py-2">Regional Relief Centers</a>
+                    <a href="#stories" class="hover:text-gdo-teal transition-colors py-2">Beneficiary Stories</a>
+                </nav>
+
+                <!-- Action Buttons & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#portal" onclick="switchPortalTab('apply')" class="inline-flex items-center gap-2 bg-gdo-gold hover:bg-gdo-goldHover text-gdo-navyDark font-display font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-file-signature text-gdo-navy"></i>
+                        <span>Apply for Aid</span>
+                    </a>
+                    
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-gdo-navy hover:bg-slate-100 focus:outline-none" aria-label="Open menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#programs" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gdo-navy hover:bg-slate-50">Aid Programs</a>
+            <a href="#fleet-catalog" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gdo-navy hover:bg-slate-50">2026 Vehicle Fleet</a>
+            <a href="#process" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gdo-navy hover:bg-slate-50">Eligibility &amp; Process</a>
+            <a href="#hubs" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gdo-navy hover:bg-slate-50">Regional Relief Centers</a>
+            <a href="#stories" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gdo-navy hover:bg-slate-50">Beneficiary Stories</a>
+            <a href="#portal" onclick="toggleMobileMenu(); switchPortalTab('track');" class="block px-4 py-3 rounded-xl text-base font-semibold text-gdo-teal hover:bg-teal-50">Track Existing Application</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION
+    ====================================================================== -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-gdo-navyDark via-gdo-navy to-gdo-navySlate text-white">
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="geo-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#FFFFFF" stroke-width="0.75"/>
+                        <circle cx="60" cy="60" r="2" fill="#E6B34B"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#geo-grid)"/>
+            </svg>
+        </div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gdo-teal/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-24 w-96 h-96 bg-gdo-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Beneficiary Aid Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-gdo-gold animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-100">2026 Beneficiary Relief Window Open &bull; 100% Zero-Fee Aid</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.3rem] leading-[1.12] tracking-tight text-white">
+                        Restoring Livelihoods. <span class="text-gdo-gold">Delivering Direct Financial &amp; Mobility Relief.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg lg:text-xl text-slate-200 leading-relaxed max-w-2xl font-normal">
+                        Global Development Organization provides verified financial recovery grants ($15,000 – $300,000), zero-cost 2026 model trucks and cars, and essential livelihood stipends directly to scam victims and underprivileged families across the United States and Canada.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="#portal" onclick="switchPortalTab('apply')" class="inline-flex items-center justify-center gap-2.5 bg-gdo-teal hover:bg-gdo-tealLight text-white font-display font-bold text-sm sm:text-base px-7 py-4 rounded-xl shadow-lg shadow-gdo-teal/30 transition-all transform hover:-translate-y-0.5">
+                            <span>Start Your Aid Application</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <button onclick="openEligibilityModal()" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 text-white border border-white/25 font-display font-semibold text-sm sm:text-base px-7 py-4 rounded-xl backdrop-blur-sm transition-all">
+                            <i class="fa-solid fa-clipboard-check text-gdo-gold"></i>
+                            <span>Check Aid Eligibility</span>
+                        </button>
+                    </div>
+
+                    <!-- Beneficiary Safeguard Badges -->
+                    <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs sm:text-sm text-slate-300">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-ban text-gdo-gold"></i>
+                            <span>Zero Application, Tax, or Clearance Fees</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-car-side text-gdo-tealLight"></i>
+                            <span>Direct US/Canada Bank Transfers &amp; Registered Vehicle Handovers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Active Relief Dispatch & Vehicle Allocation Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white/5 border border-white/15 backdrop-blur-md rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gdo-gold/20 border border-gdo-gold/40 flex items-center justify-center text-gdo-gold">
+                                    <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Q4 2026 Relief Cycle</p>
+                                    <p class="font-display font-bold text-white text-sm">Active Disbursement &amp; Fleet Pool</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-gdo-teal/30 text-teal-200 text-xs font-semibold">Accepting Cases</span>
+                        </div>
+
+                        <!-- Visual Card of Beneficiary Support -->
+                        <div class="relative rounded-xl overflow-hidden mb-6 aspect-[16/10] bg-gdo-navyDark">
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" 
+                                 onerror="this.src='https://placehold.co/800x500/0D3566/FFFFFF?text=Mobility+and+Financial+Relief+Pool'" 
+                                 alt="Fleet of passenger vehicles prepared for beneficiary mobility handover" 
+                                 class="w-full h-full object-cover opacity-90">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gdo-navyDark/90 via-gdo-navyDark/25 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="inline-block px-2.5 py-0.5 rounded bg-gdo-gold text-gdo-navyDark font-bold text-[11px] uppercase tracking-wider mb-1">Dual Relief Track</span>
+                                <p class="text-white font-display font-bold text-sm sm:text-base">Cash Recovery Grants + Mobility Vehicle Allocation</p>
+                            </div>
+                        </div>
+
+                        <!-- Available Cycle Quotas -->
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span class="text-slate-200">2026 Beneficiary Relief Pool Disbursed</span>
+                                    <span class="text-gdo-gold">78% Allocated (22% Open)</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-gdo-teal to-gdo-gold rounded-full" style="width: 78%"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+                                    <p class="text-xs text-slate-300">Grant Range</p>
+                                    <p class="font-display font-extrabold text-base sm:text-lg text-white mt-0.5">$15,000 – $300,000</p>
+                                </div>
+                                <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+                                    <p class="text-xs text-slate-300">Vehicles Remaining</p>
+                                    <p class="font-display font-extrabold text-base sm:text-lg text-gdo-gold mt-0.5">415 Cars &amp; Trucks</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. IMPACT METRICS STRIP (Animated Counters)
+    ====================================================================== -->
+    <section id="impact-metrics" class="relative z-10 -mt-8 sm:-mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 lg:p-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+                
+                <!-- Metric 1 -->
+                <div class="flex items-center gap-4 pt-4 sm:pt-0 first:pt-0 sm:px-4 first:pl-0">
+                    <div class="w-12 h-12 rounded-xl bg-gdo-navy/10 text-gdo-navy flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-user-shield text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-gdo-navy">
+                            <span class="counter" data-target="18400">0</span>+
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-600">Scam Victims Assisted</p>
+                    </div>
+                </div>
+
+                <!-- Metric 2 -->
+                <div class="flex items-center gap-4 pt-6 sm:pt-0 sm:px-6">
+                    <div class="w-12 h-12 rounded-xl bg-gdo-teal/10 text-gdo-teal flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-money-bill-transfer text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-gdo-teal">
+                            $<span class="counter" data-target="62">0</span>M+
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-600">Direct Relief Disbursed</p>
+                    </div>
+                </div>
+
+                <!-- Metric 3 -->
+                <div class="flex items-center gap-4 pt-6 lg:pt-0 sm:px-4 lg:px-6">
+                    <div class="w-12 h-12 rounded-xl bg-gdo-gold/20 text-gdo-navyDark flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-car text-xl text-amber-700"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-gdo-navy">
+                            <span class="counter" data-target="3200">0</span>+
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-600">Cars &amp; Trucks Awarded</p>
+                    </div>
+                </div>
+
+                <!-- Metric 4 -->
+                <div class="flex items-center gap-4 pt-6 lg:pt-0 sm:px-6 last:pr-0">
+                    <div class="w-12 h-12 rounded-xl bg-gdo-navy/10 text-gdo-navy flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-flag-usa text-xl text-gdo-teal"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-gdo-navy">
+                            <span class="counter" data-target="60">0</span>+
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-600">US States &amp; Canadian Provinces</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. AID PROGRAMS SECTION (Filterable Tabs & Direct Pre-Selection)
+    ====================================================================== -->
+    <section id="programs" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.15em] text-gdo-teal mb-2">Direct Beneficiary Benefits</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-gdo-navy tracking-tight">
+                Financial Recovery &amp; Mobility Relief Programs
+            </h2>
+            <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Select a relief program below to review benefit packages and pre-fill your application. Qualified beneficiaries may apply for financial grants, a vehicle allocation, or a combined support package.
+            </p>
+        </div>
+
+        <!-- Interactive Program Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10" role="tablist" aria-label="Aid Programs">
+            <button onclick="filterPrograms('all')" data-tab="all" class="program-tab active px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-gdo-navy text-white shadow-md">
+                All Relief
+            </button>
+            <button onclick="filterPrograms('financial')" data-tab="financial" class="program-tab px-5 py-2.5 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all bg-white text-slate-700 border border-slate-200 hover:border-gdo-teal">
+                <i class="fa-solid fa-sack-dollar mr-1.5 text-gdo-gold"></i>Financial Recovery Grants
+            </button>
+            <button onclick="filterPrograms('vehicle')" data-tab="vehicle" class="program-tab px-5 py-2.5 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all bg-white text-slate-700 border border-slate-200 hover:border-gdo-teal">
+                <i class="fa-solid fa-car-side mr-1.5 text-gdo-teal"></i>Vehicle &amp; Mobility Aid
+            </button>
+            <button onclick="filterPrograms('family')" data-tab="family" class="program-tab px-5 py-2.5 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all bg-white text-slate-700 border border-slate-200 hover:border-gdo-teal">
+                <i class="fa-solid fa-house-chimney-heart mr-1.5 text-gdo-navy"></i>Underprivileged Family Support
+            </button>
+        </div>
+
+        <!-- Aid Program Cards Grid -->
+        <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            
+            <!-- Card 1: Scam Victim Financial Recovery Grant -->
+            <article data-category="financial" class="program-card bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+                <div class="relative h-56 bg-gdo-navy overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x400/0D3566/FFFFFF?text=Scam+Victim+Financial+Recovery+Grant'" 
+                         alt="Financial recovery disbursement documentation and support" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    <div class="absolute top-4 left-4 bg-gdo-navy/95 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-gdo-gold"></span>
+                        Direct Bank Disbursement
+                    </div>
+                    <div class="absolute bottom-3 right-4 bg-gdo-gold text-gdo-navyDark text-xs font-extrabold px-3 py-1 rounded-lg shadow">
+                        Grant: $15,000 – $300,000
+                    </div>
+                </div>
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-gdo-navy mb-2.5">
+                            Scam Victim Financial Recovery Grant
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Direct cash and bank disbursement grants ($15,000 – $300,000) to help verified fraud, investment, and cyber-scam victims recover lost savings, settle urgent debt, and reconstruct their financial stability.
+                        </p>
+                    </div>
+                    <div class="space-y-4 pt-3 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                            <span><i class="fa-solid fa-clock text-gdo-teal mr-1"></i>5–10 Day Review</span>
+                            <span><i class="fa-solid fa-check-circle text-gdo-teal mr-1"></i>Non-Repayable Grant</span>
+                        </div>
+                        <button onclick="selectAndApply({ category: 'Scam Victim Relief', benefit: 'Financial Grant (Cash Relief)', amount: '75000' })" class="w-full py-3 px-5 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Select &amp; Apply</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2: Mobility & Vehicle Empowerment Program -->
+            <article data-category="vehicle" class="program-card bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+                <div class="relative h-56 bg-gdo-navy overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x400/168C83/FFFFFF?text=Cars+and+Trucks+Empowerment'" 
+                         alt="Reliable trucks, sedans, and SUVs allocated to beneficiaries" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    <div class="absolute top-4 left-4 bg-gdo-teal/95 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-white"></span>
+                        Zero-Cost Car &amp; Truck Title
+                    </div>
+                    <div class="absolute bottom-3 right-4 bg-white/95 text-gdo-navy text-xs font-extrabold px-3 py-1 rounded-lg shadow">
+                        Trucks &bull; Sedans &bull; SUVs
+                    </div>
+                </div>
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-gdo-navy mb-2.5">
+                            Mobility &amp; Vehicle Empowerment Program (Cars &amp; Trucks)
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Allocation of heavy-duty pickup trucks, commercial cargo trucks, passenger sedans, and family SUVs to underprivileged breadwinners and displaced scam victims to restore commuting, freight logistics, and income generation.
+                        </p>
+                    </div>
+                    <div class="space-y-4 pt-3 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                            <span><i class="fa-solid fa-file-contract text-gdo-teal mr-1"></i>Full Ownership Transfer</span>
+                            <span><i class="fa-solid fa-shield-halved text-gdo-teal mr-1"></i>1-Yr Initial Insurance Covered</span>
+                        </div>
+                        <button onclick="selectAndApply({ category: 'Both', benefit: 'Vehicle / Car & Truck Allocation', vehicle: '2026 Ford F-150 Lariat' })" class="w-full py-3 px-5 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Select &amp; Apply</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 3: Underprivileged Household Relief Stipend -->
+            <article data-category="family" class="program-card bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+                <div class="relative h-56 bg-gdo-navy overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x400/0D3566/E6B34B?text=Underprivileged+Household+Relief'" 
+                         alt="Family receiving housing and living stabilization stipend" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    <div class="absolute top-4 left-4 bg-gdo-gold text-gdo-navyDark text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-gdo-navyDark"></span>
+                        Household Stabilization
+                    </div>
+                    <div class="absolute bottom-3 right-4 bg-white/95 text-gdo-navy text-xs font-extrabold px-3 py-1 rounded-lg shadow">
+                        $15,000 – $100,000 Housing &amp; Aid
+                    </div>
+                </div>
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-gdo-navy mb-2.5">
+                            Underprivileged Household Relief Stipend
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Comprehensive living stipends, housing acquisition and stabilization funds ($15,000 – $100,000), utility relief, and emergency cash assistance for low-income households, single parents, and vulnerable families facing severe economic hardship.
+                        </p>
+                    </div>
+                    <div class="space-y-4 pt-3 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                            <span><i class="fa-solid fa-calendar-check text-gdo-teal mr-1"></i>Lump Sum or Scheduled Payout</span>
+                            <span><i class="fa-solid fa-house-lock text-gdo-teal mr-1"></i>Housing Security Priority</span>
+                        </div>
+                        <button onclick="selectAndApply({ category: 'Underprivileged / Low-Income Support', benefit: 'Financial Grant (Cash Relief)', amount: '35000' })" class="w-full py-3 px-5 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Select &amp; Apply</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 4: Small Business & Livelihood Restart Fund -->
+            <article data-category="financial family" class="program-card bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+                <div class="relative h-56 bg-gdo-navy overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x400/142B44/168C83?text=Small+Business+Restart+Fund'" 
+                         alt="Small business owner restarting shop operations with seed grant" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    <div class="absolute top-4 left-4 bg-gdo-navy/95 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-gdo-tealLight"></span>
+                        Enterprise &amp; Fleet Restart
+                    </div>
+                    <div class="absolute bottom-3 right-4 bg-gdo-gold text-gdo-navyDark text-xs font-extrabold px-3 py-1 rounded-lg shadow">
+                        Up to $300,000 + Cargo Truck
+                    </div>
+                </div>
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-gdo-navy mb-2.5">
+                            Small Business &amp; Livelihood Restart Fund
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Seed capital ($50,000 – $300,000), inventory replacement, and commercial cargo or pickup truck grants for entrepreneurs and self-employed workers rebuilding their enterprises after financial fraud or economic crisis.
+                        </p>
+                    </div>
+                    <div class="space-y-4 pt-3 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                            <span><i class="fa-solid fa-briefcase text-gdo-teal mr-1"></i>0% Interest / Non-Repayable</span>
+                            <span><i class="fa-solid fa-truck text-gdo-teal mr-1"></i>Cargo &amp; Pickup Truck Eligible</span>
+                        </div>
+                        <button onclick="selectAndApply({ category: 'Both', benefit: 'Combined Financial & Vehicle Package', amount: '150000', vehicle: '2026 Ford Transit 350 HD Cargo Van' })" class="w-full py-3 px-5 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Select &amp; Apply</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4B. 50 NEW-MODEL (2026) TRUCKS & CARS FLEET CATALOG (WITH PHOTOS)
+    ====================================================================== -->
+    <section id="fleet-catalog" class="py-16 sm:py-20 bg-slate-100/80 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.15em] text-gdo-teal mb-2">50 Available 2015–2026 Models &bull; $0 Beneficiary Cost</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-gdo-navy tracking-tight">
+                    2015–2026 Trucks &amp; Cars Fleet Catalog
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Browse all 50 pickup trucks, commercial work trucks, SUVs, and sedans from <strong>2026 down to 2015 models</strong> available for free allocation across the United States and Canada. Click any vehicle to attach it directly to your relief application.
+                </p>
+            </div>
+
+            <!-- Filter Pills & Live Model Search -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Vehicle Fleet Categories">
+                    <button type="button" onclick="filterFleetCatalog('all')" data-fleet-tab="all" class="fleet-tab active px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-gdo-navy text-white shadow transition-all">
+                        All 50 Models
+                    </button>
+                    <button type="button" onclick="filterFleetCatalog('Pickup Trucks')" data-fleet-tab="Pickup Trucks" class="fleet-tab px-4 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        <i class="fa-solid fa-truck-pickup mr-1.5 text-gdo-teal"></i>Pickup Trucks (18)
+                    </button>
+                    <button type="button" onclick="filterFleetCatalog('Commercial Trucks')" data-fleet-tab="Commercial Trucks" class="fleet-tab px-4 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        <i class="fa-solid fa-truck mr-1.5 text-gdo-navy"></i>Commercial Trucks (8)
+                    </button>
+                    <button type="button" onclick="filterFleetCatalog('SUVs & Crossovers')" data-fleet-tab="SUVs & Crossovers" class="fleet-tab px-4 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        <i class="fa-solid fa-car-side mr-1.5 text-amber-600"></i>SUVs &amp; Crossovers (14)
+                    </button>
+                    <button type="button" onclick="filterFleetCatalog('Sedans & Hybrids')" data-fleet-tab="Sedans & Hybrids" class="fleet-tab px-4 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        <i class="fa-solid fa-car mr-1.5 text-gdo-teal"></i>Sedans &amp; Hybrids (10)
+                    </button>
+                </div>
+
+                <div class="relative lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="fleet-search-input" oninput="renderFleetCatalog()" placeholder="Search make or model (e.g., F-150, Silverado, Camry)..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-xs sm:text-sm">
+                </div>
+            </div>
+
+            <!-- Results Count Bar -->
+            <div class="flex items-center justify-between mb-4 px-1">
+                <p id="fleet-count-label" class="text-xs sm:text-sm font-semibold text-slate-600">Showing all 50 trucks and cars (2026–2015)</p>
+                <span class="text-xs font-bold text-gdo-teal"><i class="fa-solid fa-circle-check mr-1"></i>100% Free Title &amp; US/Canada Delivery</span>
+            </div>
+
+            <!-- Scrollable Responsive Grid of 50 Pictured Vehicle Cards -->
+            <div id="fleet-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 max-h-[760px] overflow-y-auto pr-1 pb-2">
+                <!-- Populated dynamically via JS with all 50 pictured 2026 models -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. HOW IT WORKS & VERIFICATION PROCESS (4 Clear Steps + Contact Agent)
+    ====================================================================== -->
+    <section id="process" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.15em] text-gdo-teal mb-2">Transparent &amp; Free Process</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-gdo-navy tracking-tight">
+                    How Aid Verification &amp; Disbursement Works
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Our four-step relief workflow ensures rapid, dignified assistance ($15,000 – $300,000 grants &amp; cars/trucks) with zero upfront charges or hidden conditions.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                
+                <!-- Step 1 -->
+                <div class="relative bg-gdo-bgLight rounded-2xl p-6 border border-slate-200 hover:border-gdo-teal transition-all">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-gdo-navy text-white font-display font-extrabold text-lg flex items-center justify-center shadow">01</span>
+                        <i class="fa-solid fa-laptop-file text-2xl text-gdo-teal"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-gdo-navy mb-2">Online Aid Application</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Submit your basic details online and select your grant tier ($15,000 – $300,000), Car or Truck allocation, or Combined Relief Package.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-gdo-bgLight rounded-2xl p-6 border border-slate-200 hover:border-gdo-teal transition-all">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-gdo-teal text-white font-display font-extrabold text-lg flex items-center justify-center shadow">02</span>
+                        <i class="fa-solid fa-folder-open text-2xl text-gdo-navy"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-gdo-navy mb-2">Case Review &amp; Agent Desk</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Provide simple proof of financial hardship or a scam incident report, or connect directly with our relief agent for guided case verification.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-gdo-bgLight rounded-2xl p-6 border border-slate-200 hover:border-gdo-teal transition-all">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-gdo-gold text-gdo-navyDark font-display font-extrabold text-lg flex items-center justify-center shadow">03</span>
+                        <i class="fa-solid fa-user-check text-2xl text-gdo-teal"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-gdo-navy mb-2">Committee Approval</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Your file is reviewed within <strong>5–10 business days</strong> by regional relief officers and independent welfare assessors.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative bg-gdo-bgLight rounded-2xl p-6 border border-slate-200 hover:border-gdo-teal transition-all">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-gdo-navyDark text-gdo-gold font-display font-extrabold text-lg flex items-center justify-center shadow">04</span>
+                        <i class="fa-solid fa-key text-2xl text-gdo-gold"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-gdo-navy mb-2">Disbursement or Vehicle Handover</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Receive direct bank wire transfer for financial grants or schedule a zero-cost car/truck key &amp; title handover at a regional mobility hub.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Direct Agent Assistance Bar -->
+            <div class="mt-10 bg-gdo-bgLight border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 text-center sm:text-left">
+                    <div class="w-12 h-12 rounded-xl bg-gdo-navy text-gdo-gold flex items-center justify-center shrink-0 text-xl shadow-sm">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-gdo-navy">Need Direct Assistance During Your Application Process?</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Speak directly with a verified GDO Relief Case Agent for priority guidance on grants ($15,000–$300,000) and car/truck allocations.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="openAgentModal()" class="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gdo-teal hover:bg-gdo-tealLight text-white font-display font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Contact an Agent</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. INTERACTIVE BENEFICIARY AID APPLICATION & STATUS TRACKER PORTAL
+    ====================================================================== -->
+    <section id="portal" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Portal Header & Mode Switcher -->
+            <div class="text-center mb-10">
+                <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.15em] text-gdo-teal mb-2">Official Beneficiary Portal</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-gdo-navy tracking-tight">
+                    Apply for Relief or Track Your Case
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Complete the secure form below to receive an instant Case Reference ID, or switch tabs to track an active relief application.
+                </p>
+
+                <!-- Tab Switcher + Contact an Agent Action -->
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+                    <div class="inline-flex p-1.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                        <button id="portal-tab-apply" onclick="switchPortalTab('apply')" class="px-5 sm:px-7 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-gdo-navy text-white shadow">
+                            <i class="fa-solid fa-file-pen mr-2"></i>Apply for Assistance
+                        </button>
+                        <button id="portal-tab-track" onclick="switchPortalTab('track')" class="px-5 sm:px-7 py-3 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all text-slate-600 hover:text-gdo-navy">
+                            <i class="fa-solid fa-magnifying-glass-location mr-2"></i>Track Application Status
+                        </button>
+                    </div>
+                    <button type="button" onclick="openAgentModal()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-gdo-navy text-gdo-navy hover:text-white border-2 border-gdo-navy font-display font-bold text-xs sm:text-sm shadow-sm transition-all">
+                        <i class="fa-solid fa-headset text-gdo-teal"></i>
+                        <span>Contact an Agent</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 TAB A: APPLY FOR ASSISTANCE FORM & CONFIRMATION SUMMARY
+            ================================================================ -->
+            <div id="portal-view-apply" class="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 lg:p-10">
+                
+                <!-- Application Form -->
+                <form id="aid-application-form" onsubmit="submitAidApplication(event)" class="space-y-6">
+                    
+                    <!-- Step 1: Applicant Category -->
+                    <div>
+                        <label class="block text-xs font-display font-bold uppercase tracking-wider text-slate-500 mb-3">1. Select Applicant Category</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="applicant_category" value="Scam Victim Relief" checked class="peer sr-only">
+                                <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-gdo-teal peer-checked:bg-gdo-teal/10 transition-all text-center">
+                                    <i class="fa-solid fa-shield-virus text-gdo-navy text-lg mb-1.5"></i>
+                                    <p class="font-display font-bold text-xs sm:text-sm text-gdo-navy">Scam Victim Relief</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="applicant_category" value="Underprivileged / Low-Income Support" class="peer sr-only">
+                                <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-gdo-teal peer-checked:bg-gdo-teal/10 transition-all text-center">
+                                    <i class="fa-solid fa-hands-holding-child text-gdo-teal text-lg mb-1.5"></i>
+                                    <p class="font-display font-bold text-xs sm:text-sm text-gdo-navy">Underprivileged Support</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="applicant_category" value="Both" class="peer sr-only">
+                                <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-gdo-teal peer-checked:bg-gdo-teal/10 transition-all text-center">
+                                    <i class="fa-solid fa-layer-group text-amber-600 text-lg mb-1.5"></i>
+                                    <p class="font-display font-bold text-xs sm:text-sm text-gdo-navy">Both Categories</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Requested Benefit Type -->
+                    <div>
+                        <label for="benefit-type" class="block text-xs font-display font-bold uppercase tracking-wider text-slate-500 mb-2">2. Select Requested Benefit Package</label>
+                        <select id="benefit-type" onchange="toggleBenefitFields()" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-gdo-teal focus:ring-2 focus:ring-gdo-teal/20 outline-none font-display font-bold text-sm text-gdo-navy bg-white">
+                            <option value="Financial Grant (Cash Relief)">Financial Grant (Cash Relief: $15,000 – $300,000)</option>
+                            <option value="Vehicle / Car & Truck Allocation">Vehicle / Car &amp; Truck Allocation</option>
+                            <option value="Combined Financial & Vehicle Package" selected>Combined Financial ($15,000 – $300,000) &amp; Car/Truck Package</option>
+                        </select>
+                    </div>
+
+                    <!-- Dynamic Grant Amount ($15,000 - $300,000) & Vehicle Selectors -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gdo-bgLight p-5 rounded-2xl border border-slate-200/80">
+                        <div id="grant-tier-wrapper" class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <label for="grant-tier" class="block text-xs font-bold text-slate-700">
+                                    <i class="fa-solid fa-sack-dollar text-gdo-teal mr-1"></i>Financial Grant Amount
+                                </label>
+                                <span id="grant-live-display" class="font-display font-extrabold text-sm text-gdo-teal">$75,000</span>
+                            </div>
+                            <select id="grant-tier" onchange="syncGrantSliderFromSelect()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-sm font-bold text-gdo-navy bg-white">
+                                <option value="15000">$15,000 — Emergency Recovery Grant</option>
+                                <option value="35000">$35,000 — Household Stabilization Tier</option>
+                                <option value="75000" selected>$75,000 — Comprehensive Restitution Grant</option>
+                                <option value="150000">$150,000 — Major Asset &amp; Livelihood Grant</option>
+                                <option value="225000">$225,000 — Full Enterprise &amp; Housing Rebuild</option>
+                                <option value="300000">$300,000 — Maximum Reconstruction Package</option>
+                            </select>
+                            <div>
+                                <input type="range" id="grant-slider" min="15000" max="300000" step="5000" value="75000" oninput="syncGrantSelectFromSlider()" class="w-full accent-gdo-teal cursor-pointer">
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-500 mt-0.5">
+                                    <span>$15,000</span>
+                                    <span>$150,000</span>
+                                    <span>$300,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="vehicle-type-wrapper">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="vehicle-type" class="block text-xs font-bold text-slate-700">
+                                    <i class="fa-solid fa-truck-pickup text-gdo-navy mr-1"></i>Requested Vehicle (50 Models, 2026–2015)
+                                </label>
+                                <a href="#fleet-catalog" class="text-[11px] font-bold text-gdo-teal hover:underline">Browse All 50 &uarr;</a>
+                            </div>
+                            <select id="vehicle-type" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-sm font-bold text-gdo-navy bg-white">
+                                <!-- Populated with all 50 Trucks & Cars (2026–2015) -->
+                            </select>
+                            <p class="text-[11px] text-slate-500 mt-2.5 leading-relaxed">
+                                <i class="fa-solid fa-circle-info text-gdo-teal mr-1"></i>Includes full US/Canadian title registration, roadworthiness certification, and 1-year initial insurance coverage.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Applicant Personal & USA/Canada Location Details -->
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <span class="text-xs font-display font-bold uppercase tracking-wider text-slate-500">3. Applicant Details (United States &amp; Canada Only)</span>
+                            <button type="button" onclick="fillUsaSampleRegistration()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gdo-navy/10 hover:bg-gdo-navy text-gdo-navy hover:text-white font-display font-bold text-xs transition-colors">
+                                <i class="fa-solid fa-wand-magic-sparkles text-gdo-teal"></i>
+                                <span>Fill USA Sample Registration</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="app-fullname" class="block text-xs font-semibold text-slate-700 mb-1">Full Legal Name *</label>
+                                <input type="text" id="app-fullname" required placeholder="e.g., Michael R. Anderson" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="app-country" class="block text-xs font-semibold text-slate-700 mb-1">Country (USA &amp; Canada Only) *</label>
+                                <select id="app-country" onchange="updateStateProvinceOptions()" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-sm font-bold text-gdo-navy bg-white">
+                                    <option value="United States" selected>United States (USA)</option>
+                                    <option value="Canada">Canada</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="app-state" class="block text-xs font-semibold text-slate-700 mb-1">State / Province *</label>
+                                <select id="app-state" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-sm font-semibold text-gdo-navy bg-white">
+                                    <!-- Populated dynamically for all 50 US States or Canadian Provinces -->
+                                </select>
+                            </div>
+                            <div>
+                                <label for="app-location" class="block text-xs font-semibold text-slate-700 mb-1">City &amp; ZIP / Postal Code *</label>
+                                <input type="text" id="app-location" required placeholder="e.g., Austin, TX 78701" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="app-email" class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
+                                <input type="email" id="app-email" required placeholder="m.anderson@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="app-phone" class="block text-xs font-semibold text-slate-700 mb-1">US / Canada Phone or Zangi Number *</label>
+                                <input type="tel" id="app-phone" required placeholder="+1 (512) 555-0194" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Brief Statement of Situation -->
+                    <div>
+                        <label for="app-statement" class="block text-xs font-semibold text-slate-700 mb-1">Brief Statement of Situation &amp; Relief Need *</label>
+                        <textarea id="app-statement" rows="3" required placeholder="Describe the scam incident, financial loss, or household hardship, and how the grant ($15,000 – $300,000) or car/truck will help restore your livelihood..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none text-sm"></textarea>
+                    </div>
+
+                    <!-- Zero-Fee Confirmation Checkbox -->
+                    <div class="flex items-start gap-3 bg-teal-50/70 border border-gdo-teal/25 rounded-xl p-4">
+                        <input type="checkbox" id="zero-fee-ack" required checked class="mt-1 w-4 h-4 accent-gdo-teal rounded">
+                        <label for="zero-fee-ack" class="text-xs text-slate-700 leading-relaxed">
+                            I certify that the information provided is accurate. I understand Global Development Organization <strong>never charges any application, processing, or delivery fees</strong> to beneficiaries.
+                        </label>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="submit" class="flex-1 py-4 px-6 rounded-xl bg-gdo-gold hover:bg-gdo-goldHover text-gdo-navyDark font-display font-extrabold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-paper-plane text-gdo-navy"></i>
+                            <span>Submit Official Aid Application</span>
+                        </button>
+                        <button type="button" onclick="openAgentModal()" class="py-4 px-6 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-headset text-gdo-gold"></i>
+                            <span>Contact an Agent</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Confirmation Summary Card (Displayed After Submission) -->
+                <div id="application-confirmation" class="hidden space-y-6">
+                    <!-- Mandatory Immediate Action Notice Banner -->
+                    <div class="bg-amber-50 border-2 border-gdo-gold rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-gdo-gold text-gdo-navyDark flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-amber-800">Immediate Verification Step Required</span>
+                                <h4 class="font-display font-extrabold text-base sm:text-lg text-gdo-navy">Contact support agent to verify your application</h4>
+                                <p class="text-xs text-slate-700 mt-0.5">Share your Case Reference ID with our assigned Relief Agent on Zangi (<strong>4828301495</strong>) or Gmail (<strong>russellfathere@gmail.com</strong>) to activate verification.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openAgentModal()" class="shrink-0 w-full sm:w-auto px-5 py-3 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow">
+                            <i class="fa-solid fa-headset text-gdo-gold"></i>
+                            <span>Verify Now</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gdo-teal text-white flex items-center justify-center shrink-0 text-xl shadow">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-gdo-teal">Application Registered</span>
+                                <h3 class="font-display font-extrabold text-xl text-gdo-navy mt-0.5">Case Reference: <span id="generated-case-id" class="text-gdo-teal">GDO-2026-8492</span></h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">Save your Case Reference ID and contact our assigned relief agent directly to verify your application.</p>
+                            </div>
+                        </div>
+                        <button onclick="copyCaseId()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-gdo-navy text-gdo-navy font-display font-bold text-xs inline-flex items-center gap-2 shrink-0">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy ID</span>
+                        </button>
+                    </div>
+
+                    <!-- Summary Details Grid -->
+                    <div class="bg-gdo-bgLight rounded-2xl p-6 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p class="text-xs text-slate-500">Beneficiary Name</p>
+                            <p id="conf-name" class="font-bold text-gdo-navy mt-0.5">—</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">Location</p>
+                            <p id="conf-location" class="font-bold text-gdo-navy mt-0.5">—</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">Applicant Category</p>
+                            <p id="conf-category" class="font-bold text-gdo-navy mt-0.5">—</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">Requested Relief Package</p>
+                            <p id="conf-package" class="font-bold text-gdo-teal mt-0.5">—</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                        <button onclick="resetApplicationForm()" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-display font-semibold text-xs sm:text-sm hover:bg-slate-50">
+                            Submit Another Application
+                        </button>
+                        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                            <button type="button" onclick="openAgentModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gdo-gold hover:bg-gdo-goldHover text-gdo-navyDark font-display font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow">
+                                <i class="fa-solid fa-headset"></i>
+                                <span>Contact an Agent</span>
+                            </button>
+                            <button onclick="trackGeneratedCase()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2">
+                                <span>View Live Status Timeline</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ===============================================================
+                 TAB B: TRACK APPLICATION STATUS
+            ================================================================ -->
+            <div id="portal-view-track" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 lg:p-10 space-y-6">
+                <div>
+                    <label for="track-case-input" class="block text-xs font-display font-bold uppercase tracking-wider text-slate-500 mb-2">Enter Your Case Reference ID</label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="track-case-input" placeholder="e.g., GDO-2026-8492" class="flex-1 px-4 py-3.5 rounded-xl border border-slate-300 focus:border-gdo-teal outline-none font-display font-bold text-sm uppercase text-gdo-navy">
+                        <button type="button" onclick="lookupCaseStatus()" class="px-6 py-3.5 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-sm transition-colors inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Check Status</span>
+                        </button>
+                    </div>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span>Need to test? Load sample approved case:</span>
+                        <button type="button" onclick="loadSampleCase('GDO-2026-8492')" class="font-display font-bold text-gdo-teal hover:underline">
+                            GDO-2026-8492 (Austin, TX — $75,000 Grant + 2026 Ford F-150 Lariat)
+                        </button>
+                        <span>&bull;</span>
+                        <button type="button" onclick="loadSampleCase('GDO-2026-4109')" class="font-display font-bold text-gdo-navy hover:underline">
+                            GDO-2026-4109 (Toronto, ON — Under Review)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visual Progress Timeline Result -->
+                <div id="case-timeline-result" class="bg-gdo-bgLight rounded-2xl border border-slate-200 p-6 sm:p-7 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500">Case Reference</span>
+                            <h3 id="track-display-id" class="font-display font-extrabold text-xl text-gdo-navy">GDO-2026-8492</h3>
+                        </div>
+                        <span id="track-status-badge" class="px-3.5 py-1.5 rounded-full bg-gdo-teal/15 text-gdo-teal font-display font-bold text-xs">
+                            Stage 4: Scheduled for Disbursement / Handover
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                            <p class="text-slate-500 text-xs">Applicant</p>
+                            <p id="track-applicant" class="font-bold text-gdo-navy mt-0.5">Michael R. Anderson (Austin, TX)</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                            <p class="text-slate-500 text-xs">Approved Package</p>
+                            <p id="track-package" class="font-bold text-gdo-teal mt-0.5">$75,000 Grant + 2026 Ford F-150 Lariat</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                            <p class="text-slate-500 text-xs">Assigned Relief Hub</p>
+                            <p id="track-hub" class="font-bold text-gdo-navy mt-0.5">Southeast &amp; Gulf Coast USA Hub (Dallas / Austin)</p>
+                        </div>
+                    </div>
+
+                    <!-- 4-Step Progress Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="timeline-step bg-white p-4 rounded-xl border-2 border-gdo-teal">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="w-7 h-7 rounded-full bg-gdo-teal text-white text-xs font-bold flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+                                <span class="text-[11px] font-bold text-gdo-teal">Completed</span>
+                            </div>
+                            <p class="font-display font-bold text-xs text-gdo-navy">1. Submitted</p>
+                            <p class="text-[11px] text-slate-500 mt-1">Application logged in GDO registry.</p>
+                        </div>
+
+                        <div class="timeline-step bg-white p-4 rounded-xl border-2 border-gdo-teal">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="w-7 h-7 rounded-full bg-gdo-teal text-white text-xs font-bold flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+                                <span class="text-[11px] font-bold text-gdo-teal">Completed</span>
+                            </div>
+                            <p class="font-display font-bold text-xs text-gdo-navy">2. Under Review</p>
+                            <p class="text-[11px] text-slate-500 mt-1">Case file &amp; eligibility assessed.</p>
+                        </div>
+
+                        <div id="step-3-card" class="timeline-step bg-white p-4 rounded-xl border-2 border-gdo-teal">
+                            <div class="flex items-center justify-between mb-2">
+                                <span id="step-3-icon" class="w-7 h-7 rounded-full bg-gdo-teal text-white text-xs font-bold flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+                                <span id="step-3-label" class="text-[11px] font-bold text-gdo-teal">Completed</span>
+                            </div>
+                            <p class="font-display font-bold text-xs text-gdo-navy">3. Approved</p>
+                            <p class="text-[11px] text-slate-500 mt-1">Relief grant &amp; fleet cleared.</p>
+                        </div>
+
+                        <div id="step-4-card" class="timeline-step bg-white p-4 rounded-xl border-2 border-gdo-gold">
+                            <div class="flex items-center justify-between mb-2">
+                                <span id="step-4-icon" class="w-7 h-7 rounded-full bg-gdo-gold text-gdo-navyDark text-xs font-bold flex items-center justify-center">4</span>
+                                <span id="step-4-label" class="text-[11px] font-bold text-amber-700">Scheduled</span>
+                            </div>
+                            <p class="font-display font-bold text-xs text-gdo-navy">4. Handover</p>
+                            <p class="text-[11px] text-slate-500 mt-1">Bank wire &amp; key release ready.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. REGIONAL RELIEF & VEHICLE DISTRIBUTION HUBS (USA & CANADA ONLY)
+    ====================================================================== -->
+    <section id="hubs" class="py-16 sm:py-24 bg-gdo-navyDark text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[32rem] h-[32rem] bg-gdo-teal/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.15em] text-gdo-gold mb-2">USA &amp; Canada Distribution Network</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+                        USA &amp; Canada Relief &amp; Vehicle Handover Hubs
+                    </h2>
+                    <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl">
+                        Select your US or Canadian region below to inspect authorized relief offices, active financial grant quotas ($15,000 – $300,000), and 2026 car and truck handover depots.
+                    </p>
+                </div>
+
+                <!-- Region Switcher Pills -->
+                <div class="flex flex-wrap gap-2 bg-white/5 p-1.5 rounded-2xl border border-white/10">
+                    <button onclick="selectRegion('us_northeast')" data-region="us_northeast" class="region-btn active px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-gdo-gold text-gdo-navyDark shadow">
+                        Northeast &amp; Mid-Atlantic USA
+                    </button>
+                    <button onclick="selectRegion('us_southeast')" data-region="us_southeast" class="region-btn px-4 py-2.5 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all text-slate-200 hover:text-white hover:bg-white/10">
+                        Southeast &amp; Gulf Coast USA
+                    </button>
+                    <button onclick="selectRegion('us_west')" data-region="us_west" class="region-btn px-4 py-2.5 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all text-slate-200 hover:text-white hover:bg-white/10">
+                        Midwest &amp; West Coast USA
+                    </button>
+                    <button onclick="selectRegion('canada')" data-region="canada" class="region-btn px-4 py-2.5 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all text-slate-200 hover:text-white hover:bg-white/10">
+                        Canada Regional Hubs
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Hub Summary & Details Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left: Pictured Hub & Metrics Card -->
+                <div class="lg:col-span-5 bg-white/5 border border-white/15 backdrop-blur-md rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="relative h-48 bg-gdo-navy overflow-hidden">
+                        <img id="hub-photo" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x450/0D3566/FFFFFF?text=Authorized+Regional+Relief+Depot'"
+                             alt="Authorized US and Canada Vehicle and Relief Distribution Hub"
+                             class="w-full h-full object-cover opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gdo-navyDark via-gdo-navyDark/30 to-transparent"></div>
+                        <div class="absolute top-3 left-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gdo-navyDark/90 text-teal-200 text-xs font-bold">
+                            <i class="fa-solid fa-location-dot text-gdo-gold"></i>
+                            <span>Authorized Distribution Center</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                        <div>
+                            <h3 id="hub-office-title" class="font-display font-extrabold text-xl sm:text-2xl text-white">
+                                New York, Newark, Philadelphia &amp; Boston Hubs
+                            </h3>
+                            <p id="hub-address" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                                Primary Mobility Depots: Newark Port Logistics Yard, NJ &bull; Queens Relief Center, NY &bull; Boston Metro Hub, MA
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10">
+                            <div class="bg-white/5 rounded-xl p-3.5">
+                                <p class="text-[11px] text-slate-400">Open Pool</p>
+                                <p id="hub-stat-quota" class="font-display font-extrabold text-base sm:text-lg text-gdo-gold mt-0.5">$155.0M</p>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-3.5">
+                                <p class="text-[11px] text-slate-400">2026 Vehicles</p>
+                                <p id="hub-stat-vehicles" class="font-display font-extrabold text-base sm:text-lg text-white mt-0.5">125</p>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-3.5">
+                                <p class="text-[11px] text-slate-400">Avg. Review</p>
+                                <p id="hub-stat-turnaround" class="font-display font-extrabold text-base sm:text-lg text-gdo-tealLight mt-0.5">5 Days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Detailed Regional Disbursement & Vehicle Center Info -->
+                <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span id="hub-region-badge" class="px-3 py-1 rounded-lg bg-gdo-teal/15 text-gdo-teal font-display font-bold text-xs uppercase tracking-wider">
+                                Northeast &amp; Mid-Atlantic USA
+                            </span>
+                            <span class="text-xs font-bold text-gdo-navy bg-slate-100 px-3 py-1 rounded-lg">
+                                Zero-Fee ACH Wire &amp; DMV Title Transfer
+                            </span>
+                        </div>
+
+                        <p id="hub-description" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                            Delivering rapid wire/crypto-fraud restitution ($15,000 – $300,000), housing stabilization grants, and brand-new 2026 pickup trucks, cargo vans, SUVs, and sedans across NY, NJ, PA, MA, CT, MD, and Washington D.C.
+                        </p>
+
+                        <div class="space-y-2.5 mb-6">
+                            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-400">Available Regional Services &amp; 2026 Fleet Stock</h4>
+                            <ul id="hub-services-list" class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-gdo-teal mt-1"></i>
+                                    <span><strong>Direct USD ACH &amp; Fedwire Settlement:</strong> Same-day bank release ($15,000 – $300,000) upon committee approval.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-gdo-teal mt-1"></i>
+                                    <span><strong>2026 Fleet Stock:</strong> 45 Pickup &amp; Commercial Trucks, 45 Hybrid SUVs, and 35 Sedans ready for immediate handover.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-gdo-teal mt-1"></i>
+                                    <span><strong>DMV Title &amp; Registration Included:</strong> Clean 2026 title, plates, and 12-month comprehensive coverage included free.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-xs text-slate-500">
+                            <i class="fa-solid fa-shield-check text-gdo-teal mr-1"></i>All 2026 car &amp; truck handovers include factory warranty &amp; clean state/provincial title.
+                        </p>
+                        <a href="#portal" onclick="switchPortalTab('apply')" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-xs transition-colors">
+                            <span>Apply via This Hub</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. BENEFICIARY STORIES & ZERO-FEE TRANSPARENCY NOTICE
+    ====================================================================== -->
+    <section id="stories" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Zero-Fee Guarantee Banner -->
+        <div class="bg-gradient-to-r from-gdo-navy to-gdo-navySlate text-white rounded-2xl p-6 sm:p-8 mb-16 shadow-xl border-l-8 border-gdo-gold flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-gdo-gold/20 text-gdo-gold flex items-center justify-center shrink-0 text-2xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-display font-bold uppercase tracking-wider text-gdo-gold">Official Anti-Fraud &amp; Beneficiary Protection Charter</span>
+                    <h3 class="font-display font-extrabold text-lg sm:text-xl text-white mt-0.5">
+                        100% Zero-Fee Guarantee — Never Pay Anyone to Receive Aid
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed max-w-3xl">
+                        Global Development Organization <strong>never charges</strong> processing fees, tax clearance charges, vehicle shipping fees, or activation deposits to beneficiaries. All grants ($15,000 – $300,000), cars, and trucks are awarded completely free of charge.
+                    </p>
+                </div>
+            </div>
+            <button onclick="openAgentModal()" class="shrink-0 px-5 py-3 rounded-xl bg-gdo-gold hover:bg-gdo-goldHover text-gdo-navyDark font-display font-bold text-xs sm:text-sm transition-colors inline-flex items-center gap-2">
+                <i class="fa-solid fa-headset"></i>
+                <span>Contact an Agent</span>
+            </button>
+        </div>
+
+        <!-- Verified Recipient Testimonials -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.15em] text-gdo-teal mb-2">Verified Beneficiary Outcomes</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-gdo-navy tracking-tight">
+                Stories of Recovery &amp; Renewed Independence
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Story 1 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-lg bg-gdo-teal/15 text-gdo-teal font-display font-bold text-xs">
+                            Scam Victim Relief &bull; Combined Package
+                        </span>
+                        <span class="text-xs font-semibold text-slate-400">Case #GDO-2026-1940</span>
+                    </div>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
+                        “After losing my retirement savings and contracting truck to an online investment fraud scheme, I couldn't support my family. Within eight days of verifying my FBI IC3 and local police report, GDO wired an $85,000 recovery grant to my Texas bank account and handed over the keys to a brand-new 2026 Ford F-150 Lariat—without asking me for a single cent.”
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 pt-4 border-t border-slate-100">
+                    <div class="w-12 h-12 rounded-full bg-gdo-navy text-white font-display font-bold flex items-center justify-center text-sm shrink-0">
+                        MA
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-sm text-gdo-navy">Michael R. Anderson &mdash; Austin, TX (USA)</p>
+                        <p class="text-xs text-slate-500">Received $85,000 Recovery Grant + 2026 Ford F-150 Lariat</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story 2 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-lg bg-gdo-gold/25 text-amber-900 font-display font-bold text-xs">
+                            Underprivileged Family Support
+                        </span>
+                        <span class="text-xs font-semibold text-slate-400">Case #GDO-2026-3081</span>
+                    </div>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
+                        “As a single mother of three in Ontario facing housing loss after a medical crisis wiped out our savings, the Underprivileged Household Relief Stipend saved our family. GDO approved a $45,000 housing and livelihood grant plus a 2026 Toyota RAV4 Hybrid XLE so I could commute to work and care for my kids.”
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 pt-4 border-t border-slate-100">
+                    <div class="w-12 h-12 rounded-full bg-gdo-teal text-white font-display font-bold flex items-center justify-center text-sm shrink-0">
+                        CT
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-sm text-gdo-navy">Claire Tremblay &mdash; Toronto, ON (Canada)</p>
+                        <p class="text-xs text-slate-500">Received $45,000 Grant + 2026 Toyota RAV4 Hybrid XLE</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8B. BENEFICIARY FAQ & ANTI-SCAM PROTECTION ACCORDION
+    ====================================================================== -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.15em] text-gdo-teal mb-2">Common Questions &amp; Safety</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-gdo-navy tracking-tight">
+                    Beneficiary FAQ &amp; Anti-Scam Protection
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Clear answers on eligibility, zero-fee grants ($15,000 – $300,000), 2026 vehicle allocations, and verifying your application with our support agent.
+                </p>
+            </div>
+
+            <div class="space-y-3.5" id="faq-accordion">
+                <!-- FAQ 1 -->
+                <div class="border border-slate-200 rounded-2xl bg-gdo-bgLight overflow-hidden">
+                    <button type="button" onclick="toggleFaqItem(this)" aria-expanded="true" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-gdo-navy">
+                        <span>1. Why is GDO financial aid and vehicle relief 100% free?</span>
+                        <i class="fa-solid fa-chevron-down text-gdo-teal transition-transform duration-200 rotate-180"></i>
+                    </button>
+                    <div class="faq-panel px-5 sm:px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                        Global Development Organization operates as a humanitarian relief and recovery initiative dedicated to assisting scam victims and underprivileged families. Approved grants ($15,000 – $300,000) and 2026 model trucks, SUVs, and sedans carry <strong>zero application, processing, tax, or vehicle purchase fees</strong>. If anyone asks you to pay money to receive aid, it is fraudulent—report it immediately to our official support agent.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-slate-200 rounded-2xl bg-gdo-bgLight overflow-hidden">
+                    <button type="button" onclick="toggleFaqItem(this)" aria-expanded="false" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-gdo-navy">
+                        <span>2. How do I verify my application after submitting the form?</span>
+                        <i class="fa-solid fa-chevron-down text-gdo-teal transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-panel hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                        Immediately after you submit your application, you will receive a <strong>Case Reference ID</strong> (such as <code class="font-mono font-bold text-gdo-navy">GDO-2026-XXXX</code>) and a prompt to <strong>contact our support agent to verify your application</strong>. Reach out via Zangi ID <strong>4828301495</strong> or email <strong>russellfathere@gmail.com</strong> with your Case Reference ID so your case officer can confirm your details and guide verification.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-slate-200 rounded-2xl bg-gdo-bgLight overflow-hidden">
+                    <button type="button" onclick="toggleFaqItem(this)" aria-expanded="false" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-gdo-navy">
+                        <span>3. Can I apply for both a financial grant ($15,000 – $300,000) and a 2026 car or truck?</span>
+                        <i class="fa-solid fa-chevron-down text-gdo-teal transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-panel hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                        Yes. Under the <strong>Combined Financial &amp; Vehicle Package</strong>, eligible applicants in the United States and Canada can select a grant tier between <strong>$15,000 and $300,000</strong> alongside one of the <strong>50 available 2026 models</strong> (pickup trucks, commercial cargo/box trucks, SUVs, or hybrid/electric sedans) based on demonstrated need and regional hub availability.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-slate-200 rounded-2xl bg-gdo-bgLight overflow-hidden">
+                    <button type="button" onclick="toggleFaqItem(this)" aria-expanded="false" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-gdo-navy">
+                        <span>4. How long does case review take and how are funds or vehicles delivered?</span>
+                        <i class="fa-solid fa-chevron-down text-gdo-teal transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-panel hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                        Standard committee review takes <strong>5–10 business days</strong> once verification is initiated. Approved financial grants are disbursed via direct bank transfer (ACH/wire/EFT), and approved 2026 vehicles are prepared with title and registration documentation for handover or regional dispatch.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. DARK NAVY FOOTER (#0A192F)
+    ====================================================================== -->
+    <footer class="bg-gdo-navyDark text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Brand Column -->
+                <div class="lg:col-span-4 space-y-5">
+                    <a href="#" class="inline-flex items-center gap-3.5 group">
+                        <svg class="w-14 h-14 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Global Development Organization Footer Emblem">
+                            <path d="M 41 16.5 A 47 47 0 1 0 79 16.5" stroke="#2D5A9E" stroke-width="6.5" stroke-linecap="round"/>
+                            <path d="M 24 92 Q 60 112 96 92 L 24 92 Z" fill="#2D5A9E"/>
+                            <circle cx="60" cy="30" r="6.2" fill="#3B72C4"/>
+                            <path d="M 43 32 C 50 40, 56 42, 60 42 C 64 42, 70 40, 77 32 C 76 52, 68 63, 60 72 C 52 63, 44 52, 43 32 Z" fill="#3B72C4"/>
+                            <circle cx="37" cy="54" r="4.8" fill="#168C83"/>
+                            <path d="M 21 56 C 28 57, 33 61, 37 64 C 41 61, 44 57, 47 54 C 46 68, 43 78, 42 92 L 36 92 C 35 79, 32 67, 21 56 Z" fill="#168C83"/>
+                            <circle cx="83" cy="54" r="4.8" fill="#168C83"/>
+                            <path d="M 99 56 C 92 57, 87 61, 83 64 C 79 61, 76 57, 73 54 C 74 68, 77 78, 78 92 L 84 92 C 85 79, 88 67, 99 56 Z" fill="#168C83"/>
+                            <path d="M 49 92 A 11 11 0 0 1 71 92 Z" fill="#E6B34B"/>
+                            <g stroke="#E6B34B" stroke-width="2.4" stroke-linecap="round">
+                                <line x1="60" y1="77" x2="60" y2="71"/>
+                                <line x1="53.5" y1="79" x2="50.5" y2="74"/>
+                                <line x1="66.5" y1="79" x2="69.5" y2="74"/>
+                                <line x1="48" y1="84" x2="43.5" y2="81"/>
+                                <line x1="72" y1="84" x2="76.5" y2="81"/>
+                            </g>
+                        </svg>
+                        <div class="flex flex-col justify-center">
+                            <span class="font-display font-extrabold text-xs tracking-[0.14em] text-slate-200 leading-tight uppercase">GLOBAL</span>
+                            <span class="font-display font-extrabold text-base tracking-[0.08em] text-white leading-tight uppercase">DEVELOPMENT</span>
+                            <span class="font-display font-extrabold text-xs tracking-[0.12em] text-slate-200 leading-tight uppercase">ORGANIZATION</span>
+                            <span class="w-10 h-1 bg-gdo-gold rounded-full mt-1.5"></span>
+                        </div>
+                    </a>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Dedicated to restoring dignity, financial stability, and independent mobility to scam victims and underprivileged families across the United States and Canada through zero-fee relief programs.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider">Relief Portal</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400">
+                        <li><a href="#programs" class="hover:text-gdo-gold transition-colors">Aid Programs</a></li>
+                        <li><a href="#fleet-catalog" class="hover:text-gdo-gold transition-colors">2026 Vehicle Fleet</a></li>
+                        <li><a href="#process" class="hover:text-gdo-gold transition-colors">Verification Steps</a></li>
+                        <li><a href="#portal" onclick="switchPortalTab('apply')" class="hover:text-gdo-gold transition-colors">Apply for Aid</a></li>
+                        <li><a href="#portal" onclick="switchPortalTab('track')" class="hover:text-gdo-gold transition-colors">Track Case ID</a></li>
+                    </ul>
+                </div>
+
+                <!-- Beneficiary Helpline Info -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider">Beneficiary Agent Desk</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-comment-dots text-gdo-gold mt-1"></i>
+                            <span>Zangi Direct ID: <strong class="text-white">4828301495</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-envelope text-gdo-tealLight mt-1"></i>
+                            <a href="mailto:russellfathere@gmail.com" class="hover:text-gdo-gold transition-colors">russellfathere@gmail.com</a>
+                        </li>
+                        <li class="pt-1">
+                            <button type="button" onclick="openAgentModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-gdo-gold text-gdo-navyDark font-display font-bold text-xs hover:bg-gdo-goldHover transition-colors">
+                                <i class="fa-solid fa-headset"></i>
+                                <span>Contact an Agent</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Privacy & Verification Policy -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider">Privacy &amp; Verification</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        All applicant statements, police reports, and identity records are encrypted under strict beneficiary data protection standards and are never shared with third parties.
+                    </p>
+                    <button onclick="openEligibilityModal()" class="inline-flex items-center gap-2 text-xs font-display font-bold text-gdo-gold hover:underline pt-1">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Open Eligibility &amp; Zero-Fee Policy</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Official Share Link Bar (Carries globaldevelopmentorg) -->
+            <div class="py-6 border-b border-white/10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-gdo-gold">
+                        <i class="fa-solid fa-link"></i>
+                        <span>Official Portal Share Link</span>
+                    </span>
+                    <p class="text-xs text-slate-400">
+                        Configured with <strong class="text-white">globaldevelopmentorg</strong>. Copy directly or update to match your custom domain when hosting.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:w-[34rem]">
+                    <input type="url" id="share-link-input" value="https://globaldevelopmentorg.org" oninput="saveCustomShareLink()" aria-label="Official Share Link URL" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-gdo-gold outline-none text-xs sm:text-sm font-mono text-white">
+                    <button type="button" onclick="copyShareLink()" class="px-4 py-2.5 rounded-xl bg-gdo-gold hover:bg-gdo-goldHover text-gdo-navyDark font-display font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy Link</span>
+                    </button>
+                    <button type="button" onclick="resetShareLinkToDefault()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-display font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors shrink-0" title="Reset to globaldevelopmentorg link">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 Global Development Organization. All rights reserved. Humanitarian Beneficiary Relief Registry.</p>
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="#stories" class="hover:text-white transition-colors">Zero-Fee Guarantee</a>
+                    <a href="#process" class="hover:text-white transition-colors">Verification Charter</a>
+                    <a href="#portal" class="hover:text-white transition-colors">Data Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL 0: IMMEDIATE POST-SUBMISSION POPUP NOTIFICATION
+    ====================================================================== -->
+    <div id="submission-popup-modal" class="hidden fixed inset-0 z-50 bg-gdo-navyDark/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border-2 border-gdo-gold">
+            <div class="bg-gradient-to-r from-gdo-navy to-gdo-navySlate text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-gdo-gold text-gdo-navyDark flex items-center justify-center text-lg shadow">
+                        <i class="fa-solid fa-bell"></i>
+                    </span>
+                    <div>
+                        <span class="text-[11px] font-display font-bold uppercase tracking-wider text-gdo-gold">Application Submitted</span>
+                        <h3 class="font-display font-extrabold text-base text-white">Action Required</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSubmissionPopup()" class="text-slate-300 hover:text-white p-1.5" aria-label="Close popup">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-7 text-center space-y-5">
+                <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-3xl">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-display font-extrabold text-xl text-gdo-navy leading-snug">
+                        Contact support agent to verify your application
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Your application (<strong id="popup-case-id" class="text-gdo-teal">GDO-2026-8492</strong>) has been logged. Please message or email our assigned Relief Support Agent now with your Case Reference ID to complete verification.
+                    </p>
+                </div>
+
+                <div class="bg-gdo-bgLight border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1.5">
+                    <p><strong>Zangi Direct ID:</strong> <span class="font-display font-extrabold text-gdo-navy select-all">4828301495</span></p>
+                    <p><strong>Official Gmail:</strong> <span class="font-display font-extrabold text-gdo-navy select-all">russellfathere@gmail.com</span></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                    <button type="button" onclick="closeSubmissionPopup(); openAgentModal();" class="flex-1 py-3 px-4 rounded-xl bg-gdo-gold hover:bg-gdo-goldHover text-gdo-navyDark font-display font-extrabold text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Contact Support Agent</span>
+                    </button>
+                    <button type="button" onclick="closeSubmissionPopup()" class="py-3 px-4 rounded-xl border border-slate-300 text-slate-700 font-display font-bold text-xs sm:text-sm hover:bg-slate-50">
+                        View Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 1: CONTACT AN AGENT (ZANGI & GMAIL DIRECT DESK)
+    ====================================================================== -->
+    <div id="agent-contact-modal" class="hidden fixed inset-0 z-50 bg-gdo-navyDark/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200">
+            <div class="bg-gdo-navy text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-gdo-gold/20 text-gdo-gold flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-headset"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg">Official Relief Case Agent</h3>
+                        <p class="text-xs text-slate-300">Direct Zangi &amp; Gmail Support Desk &bull; Zero Fees</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAgentModal()" class="text-slate-300 hover:text-white p-1.5" aria-label="Close agent contact modal">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-5">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Connect directly with our verified Beneficiary Relief Agent below for assistance with your application ($15,000 – $300,000 grants &amp; car/truck allocations) or to verify your Case Reference ID.
+                </p>
+
+                <!-- Zangi Number Card -->
+                <div class="bg-gdo-bgLight border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-gdo-teal/15 text-gdo-teal flex items-center justify-center shrink-0 text-lg">
+                            <i class="fa-solid fa-comment-sms"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-slate-500">Zangi Number</span>
+                            <p id="agent-zangi-value" class="font-display font-extrabold text-lg sm:text-xl text-gdo-navy tracking-wide select-all">4828301495</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="copyAgentDetail('4828301495', 'Zangi Number')" class="px-4 py-2.5 rounded-xl bg-gdo-navy hover:bg-gdo-teal text-white font-display font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy Zangi</span>
+                    </button>
+                </div>
+
+                <!-- Gmail Address Card -->
+                <div class="bg-gdo-bgLight border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-gdo-gold/25 text-amber-800 flex items-center justify-center shrink-0 text-lg">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-slate-500">Official Agent Gmail</span>
+                            <a href="mailto:russellfathere@gmail.com" id="agent-gmail-value" class="block font-display font-extrabold text-sm sm:text-base text-gdo-navy hover:text-gdo-teal truncate select-all">russellfathere@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a href="mailto:russellfathere@gmail.com" class="px-3.5 py-2.5 rounded-xl bg-gdo-gold hover:bg-gdo-goldHover text-gdo-navyDark font-display font-bold text-xs inline-flex items-center gap-1.5 transition-colors">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Email</span>
+                        </a>
+                        <button type="button" onclick="copyAgentDetail('russellfathere@gmail.com', 'Agent Gmail')" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-gdo-navy text-gdo-navy font-display font-bold text-xs inline-flex items-center gap-1.5 transition-colors">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
+                    <i class="fa-solid fa-shield-halved text-amber-700 mt-0.5"></i>
+                    <span>Reminder: Our agents will never ask you to purchase any car or pay any fee because all relief vehicles and grants are 100% free.</span>
+                </div>
+
+                <div class="flex justify-end pt-1">
+                    <button type="button" onclick="closeAgentModal()" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-xs sm:text-sm transition-colors">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: INTERACTIVE AID ELIGIBILITY CHECKER
+    ====================================================================== -->
+    <div id="eligibility-modal" class="hidden fixed inset-0 z-50 bg-gdo-navyDark/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+            <div class="bg-gdo-navy text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-lg bg-gdo-gold/20 text-gdo-gold flex items-center justify-center">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg">Quick Aid Eligibility Checker</h3>
+                        <p class="text-xs text-slate-300">Instant pre-screening &bull; Zero fees required</p>
+                    </div>
+                </div>
+                <button onclick="closeEligibilityModal()" class="text-slate-300 hover:text-white p-1.5" aria-label="Close eligibility modal">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-7 space-y-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Which best describes your situation?</label>
+                    <select id="elig-situation" onchange="evaluateEligibility()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-bold text-gdo-navy bg-white">
+                        <option value="scam">I lost funds or assets to a financial/cyber scam</option>
+                        <option value="lowincome">My household is low-income / underprivileged and needs support</option>
+                        <option value="both">Both — I am an underprivileged victim of financial fraud</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. What type of relief do you primarily need?</label>
+                    <select id="elig-need" onchange="evaluateEligibility()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-bold text-gdo-navy bg-white">
+                        <option value="combined">Both Financial Recovery Grant ($15,000–$300,000) &amp; Car/Truck</option>
+                        <option value="cash">Financial Recovery Grant ($15,000 – $300,000 Cash Relief)</option>
+                        <option value="car">Car or Truck Allocation for Work &amp; Mobility</option>
+                    </select>
+                </div>
+
+                <!-- Dynamic Eligibility Result Box -->
+                <div id="elig-result-box" class="bg-teal-50 border border-gdo-teal/30 rounded-xl p-4 space-y-1.5">
+                    <p class="font-display font-bold text-sm text-gdo-teal flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>You Qualify for Priority Combined Relief!</span>
+                    </p>
+                    <p id="elig-result-text" class="text-xs text-slate-700 leading-relaxed">
+                        You are eligible to apply for $15,000 up to $300,000 in Financial Recovery Grants plus a zero-cost Heavy-Duty Pickup Truck, Cargo Truck, Sedan, or SUV. Required documents: Government ID and a scam incident report or hardship attestation.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+                    <button onclick="closeEligibilityModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-display font-semibold text-xs sm:text-sm hover:bg-slate-50">
+                        Close
+                    </button>
+                    <button onclick="proceedFromEligibility()" class="px-6 py-2.5 rounded-xl bg-gdo-gold hover:bg-gdo-goldHover text-gdo-navyDark font-display font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2">
+                        <span>Proceed to Application</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT INTERACTIVITY & BENEFICIARY PORTAL LOGIC
+    ====================================================================== -->
+    <script>
+        const caseRegistry = {
+            'GDO-2026-8492': {
+                id: 'GDO-2026-8492',
+                stage: 4,
+                badge: 'Stage 4: Scheduled for Disbursement / Handover',
+                applicant: 'Michael R. Anderson (Austin, TX)',
+                package: '$75,000 Recovery Grant + 2026 Ford F-150 Lariat',
+                hub: 'Southeast & Gulf Coast USA Hub (Dallas / Austin)'
+            },
+            'GDO-2026-4109': {
+                id: 'GDO-2026-4109',
+                stage: 2,
+                badge: 'Stage 2: Under Committee Review',
+                applicant: 'Claire Tremblay (Toronto, ON)',
+                package: '$45,000 Household Relief Grant + 2026 Toyota RAV4 Hybrid XLE',
+                hub: 'Canada Regional Hub (Toronto, ON)'
+            }
+        };
+
+        let lastGeneratedCaseId = 'GDO-2026-8492';
+        const DEFAULT_SHARE_LINK = 'https://globaldevelopmentorg.org';
+        const SHARE_LINK_STORAGE_KEY = 'gdo_share_link_url';
+        const categoryPhotos = {
+            'Pickup Trucks': [
+                'https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=640&q=80',
+                'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=640&q=80',
+                'https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=640&q=80'
+            ],
+            'Commercial Trucks': [
+                'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=640&q=80',
+                'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=640&q=80'
+            ],
+            'SUVs & Crossovers': [
+                'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=640&q=80',
+                'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=640&q=80',
+                'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=640&q=80'
+            ],
+            'Sedans & Hybrids': [
+                'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=640&q=80',
+                'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=640&q=80',
+                'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=640&q=80'
+            ]
+        };
+
+        // 50 Trucks & Cars Fleet Catalog Data (Mixed 2026 down to 2015 Models)
+        const fleetVehicles = [
+            // Pickup Trucks (18 Models • 2026 down to 2015)
+            { name: '2026 Ford F-150 Lariat', category: 'Pickup Trucks', specs: '2026 • 4x4 Crew Cab • 3.5L EcoBoost • 13,500 lb Tow' },
+            { name: '2025 Chevrolet Silverado 1500 LTZ', category: 'Pickup Trucks', specs: '2025 • 4WD Crew Cab • 5.3L V8 • Multi-Flex Tailgate' },
+            { name: '2024 RAM 1500 Laramie', category: 'Pickup Trucks', specs: '2024 • 4x4 Crew Cab • 5.7L HEMI V8 • Crew Cab' },
+            { name: '2023 Toyota Tundra Limited', category: 'Pickup Trucks', specs: '2023 • 4WD CrewMax • i-FORCE Twin-Turbo V6' },
+            { name: '2022 GMC Sierra 1500 Elevation', category: 'Pickup Trucks', specs: '2022 • 4WD Crew Cab • 2.7L TurboMax • Tow Package' },
+            { name: '2022 Ford F-250 Super Duty XLT', category: 'Pickup Trucks', specs: '2022 • 4x4 Heavy Duty • 6.2L V8 • Crew Cab' },
+            { name: '2021 Chevrolet Silverado 2500HD LT', category: 'Pickup Trucks', specs: '2021 • 4WD Heavy Duty • 6.6L V8 • Work & Haul' },
+            { name: '2021 Toyota Tacoma TRD Off-Road', category: 'Pickup Trucks', specs: '2021 • 4WD Double Cab • 3.5L V6 • Locking Diff' },
+            { name: '2020 RAM 2500 Big Horn', category: 'Pickup Trucks', specs: '2020 • 4x4 Heavy Duty • 6.4L HEMI • Crew Cab' },
+            { name: '2020 Ford Ranger XLT', category: 'Pickup Trucks', specs: '2020 • 4x4 SuperCrew • 2.3L EcoBoost • 7,500 lb Tow' },
+            { name: '2019 Chevrolet Colorado Z71', category: 'Pickup Trucks', specs: '2019 • 4WD Crew Cab • 3.6L V6 • All-Terrain' },
+            { name: '2019 GMC Canyon SLE', category: 'Pickup Trucks', specs: '2019 • 4WD Crew Cab • 3.6L V6 • Cargo Tie-Downs' },
+            { name: '2018 Ford F-150 XLT', category: 'Pickup Trucks', specs: '2018 • 4x4 SuperCrew • 2.7L EcoBoost • 10-Speed Auto' },
+            { name: '2018 Nissan Titan SV', category: 'Pickup Trucks', specs: '2018 • 4WD Crew Cab • 5.6L Endurance V8' },
+            { name: '2017 RAM 1500 SLT', category: 'Pickup Trucks', specs: '2017 • 4x4 Quad Cab • 5.7L V8 • Tow Ready' },
+            { name: '2016 Chevrolet Silverado 1500 LS', category: 'Pickup Trucks', specs: '2016 • 4WD Double Cab • 5.3L EcoTec3 V8' },
+            { name: '2016 Toyota Tacoma SR5', category: 'Pickup Trucks', specs: '2016 • 4WD Access Cab • 3.5L V6 • Dependable Haul' },
+            { name: '2015 Ford F-150 XL', category: 'Pickup Trucks', specs: '2015 • 4x4 SuperCab • 3.5L V6 • Heavy Payload' },
+
+            // Commercial & Work Trucks (8 Models • 2026 down to 2015)
+            { name: '2026 Ford Transit 350 HD Cargo Van', category: 'Commercial Trucks', specs: '2026 • High Roof Extended • 4,500 lb Payload' },
+            { name: '2024 Mercedes-Benz Sprinter 2500 High Roof', category: 'Commercial Trucks', specs: '2024 • 170" Wheelbase • Commercial Cargo' },
+            { name: '2023 RAM ProMaster 3500 Extended', category: 'Commercial Trucks', specs: '2023 • High Roof Cargo • 3.6L Pentastar V6' },
+            { name: '2021 Chevrolet Express 3500 Box Truck', category: 'Commercial Trucks', specs: '2021 • 16-Ft Commercial Cube Box • 6.0L V8' },
+            { name: '2019 Isuzu NPR-HD Commercial Flatbed', category: 'Commercial Trucks', specs: '2019 • 14,500 GVWR • 16-Ft Stake Bed' },
+            { name: '2018 Ford E-350 Cutaway Box Truck', category: 'Commercial Trucks', specs: '2018 • 16-Ft Dry Freight Box • Rear Ramp' },
+            { name: '2016 GMC Savana 3500 Utility Truck', category: 'Commercial Trucks', specs: '2016 • Service Body • 6.0L V8 • Locking Bins' },
+            { name: '2015 Freightliner M2 106 Medium-Duty Box Truck', category: 'Commercial Trucks', specs: '2015 • 24-Ft Commercial Freight Box • Liftgate' },
+
+            // SUVs & Crossovers (14 Models • 2026 down to 2015)
+            { name: '2026 Toyota RAV4 Hybrid XLE', category: 'SUVs & Crossovers', specs: '2026 • Electronic AWD • 40 MPG Combined • 5-Seat' },
+            { name: '2025 Honda CR-V Hybrid Sport-L', category: 'SUVs & Crossovers', specs: '2025 • Real Time AWD • Two-Motor Hybrid' },
+            { name: '2024 Chevrolet Tahoe LT', category: 'SUVs & Crossovers', specs: '2024 • 4WD Full-Size • 5.3L V8 • 8-Passenger' },
+            { name: '2023 Ford Explorer XLT', category: 'SUVs & Crossovers', specs: '2023 • 4WD • 2.3L EcoBoost • 3-Row Family SUV' },
+            { name: '2022 Subaru Outback Limited', category: 'SUVs & Crossovers', specs: '2022 • Symmetrical AWD • All-Weather Touring' },
+            { name: '2021 Jeep Grand Cherokee Limited', category: 'SUVs & Crossovers', specs: '2021 • 4x4 • 3.6L V6 • Family Utility' },
+            { name: '2020 Hyundai Palisade SE', category: 'SUVs & Crossovers', specs: '2020 • AWD • 3.8L V6 • 8-Passenger Seating' },
+            { name: '2019 Kia Sorento LX', category: 'SUVs & Crossovers', specs: '2019 • AWD • 3-Row Crossover • Practical Commute' },
+            { name: '2018 Nissan Rogue SV', category: 'SUVs & Crossovers', specs: '2018 • AWD • 2.5L 4-Cylinder • Fuel Efficient' },
+            { name: '2017 Toyota Highlander LE', category: 'SUVs & Crossovers', specs: '2017 • AWD • 3.5L V6 • 3-Row Family SUV' },
+            { name: '2017 Honda Pilot EX', category: 'SUVs & Crossovers', specs: '2017 • AWD • 3.5L V6 • 8-Passenger SUV' },
+            { name: '2016 Chevrolet Equinox LT', category: 'SUVs & Crossovers', specs: '2016 • AWD • Compact Crossover • Daily Commute' },
+            { name: '2015 Ford Escape SE', category: 'SUVs & Crossovers', specs: '2015 • 4WD • 1.6L EcoBoost • 5-Passenger SUV' },
+            { name: '2015 GMC Terrain SLE', category: 'SUVs & Crossovers', specs: '2015 • AWD • Reliable Midsize Crossover' },
+
+            // Sedans & Hybrids (10 Models • 2026 down to 2015)
+            { name: '2026 Toyota Camry XSE Hybrid', category: 'Sedans & Hybrids', specs: '2026 • Hybrid • 47 MPG Combined • Safety Sense' },
+            { name: '2024 Honda Accord EX', category: 'Sedans & Hybrids', specs: '2024 • FWD • 1.5L Turbo • Spacious Sedan' },
+            { name: '2023 Hyundai Sonata SEL', category: 'Sedans & Crossovers'.includes('Sedans') ? 'Sedans & Hybrids' : 'Sedans & Hybrids', specs: '2023 • FWD • 2.5L • Smooth Daily Commuter' },
+            { name: '2022 Kia K5 LXS', category: 'Sedans & Hybrids', specs: '2022 • FWD • 1.6L Turbo • Modern Sedan' },
+            { name: '2021 Toyota Corolla Hybrid LE', category: 'Sedans & Hybrids', specs: '2021 • Hybrid • 52 MPG City • Low Running Cost' },
+            { name: '2020 Honda Civic EX', category: 'Sedans & Hybrids', specs: '2020 • FWD • 1.5L Turbo • Reliable Compact Sedan' },
+            { name: '2019 Nissan Altima S', category: 'Sedans & Hybrids', specs: '2019 • FWD • 2.5L • Comfortable Highway Sedan' },
+            { name: '2017 Chevrolet Malibu LT', category: 'Sedans & Hybrids', specs: '2017 • FWD • 1.5L Turbo • Fuel-Saving Sedan' },
+            { name: '2016 Mazda6 Touring', category: 'Sedans & Hybrids', specs: '2016 • FWD • 2.5L SKYACTIV • Midsize Sedan' },
+            { name: '2015 Toyota Camry LE', category: 'Sedans & Hybrids', specs: '2015 • FWD • 2.5L 4-Cylinder • Proven Longevity' }
+        ];
+
+        let activeFleetCategory = 'all';
+
+        function populateVehicleDropdown() {
+            const selectEl = document.getElementById('vehicle-type');
+            if (!selectEl) return;
+
+            const categories = ['Pickup Trucks', 'Commercial Trucks', 'SUVs & Crossovers', 'Sedans & Hybrids'];
+            selectEl.innerHTML = categories.map(cat => {
+                const items = fleetVehicles.filter(v => v.category === cat);
+                return `<optgroup label="${cat} (${items.length} Models)">
+                    ${items.map(v => `<option value="${v.name}">${v.name}</option>`).join('')}
+                </optgroup>`;
+            }).join('');
+        }
+
+        function filterFleetCatalog(category) {
+            activeFleetCategory = category;
+            document.querySelectorAll('.fleet-tab').forEach(btn => {
+                const isSelected = btn.getAttribute('data-fleet-tab') === category;
+                if (isSelected) {
+                    btn.className = 'fleet-tab active px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-gdo-navy text-white shadow transition-all';
+                } else {
+                    btn.className = 'fleet-tab px-4 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+                }
+            });
+            renderFleetCatalog();
+        }
+
+        function renderFleetCatalog() {
+            const grid = document.getElementById('fleet-cards-grid');
+            const countLabel = document.getElementById('fleet-count-label');
+            const query = (document.getElementById('fleet-search-input')?.value || '').trim().toLowerCase();
+            if (!grid) return;
+
+            const filtered = fleetVehicles.filter(v => {
+                const matchesCat = activeFleetCategory === 'all' || v.category === activeFleetCategory;
+                const matchesQuery = !query || v.name.toLowerCase().includes(query) || v.specs.toLowerCase().includes(query) || v.category.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (countLabel) {
+                countLabel.textContent = `Showing ${filtered.length} of ${fleetVehicles.length} trucks and cars (2026–2015)`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+                    No 2026 models matched "${query}". Clear the search box to view all 50 trucks and cars.
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((v, idx) => {
+                const iconClass = v.category === 'Pickup Trucks'
+                    ? 'fa-truck-pickup text-gdo-teal'
+                    : v.category === 'Commercial Trucks'
+                    ? 'fa-truck text-gdo-navy'
+                    : v.category === 'SUVs & Crossovers'
+                    ? 'fa-car-side text-amber-600'
+                    : 'fa-car text-gdo-teal';
+
+                const pool = categoryPhotos[v.category] || categoryPhotos['Sedans & Hybrids'];
+                const photoUrl = pool[idx % pool.length];
+                const fallbackLabel = encodeURIComponent(v.name);
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-gdo-teal overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-36 bg-gdo-navy overflow-hidden">
+                                <img src="${photoUrl}"
+                                     onerror="this.src='https://placehold.co/600x360/0D3566/FFFFFF?text=${fallbackLabel}'"
+                                     alt="${v.name}"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-gdo-navyDark/70 via-transparent to-transparent"></div>
+                                <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-sm text-gdo-navy font-display font-bold text-[11px] shadow-sm">
+                                    <i class="fa-solid ${iconClass}"></i>
+                                    <span>${v.category}</span>
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-gdo-gold text-gdo-navyDark font-extrabold text-[11px] shadow">$0 Free</span>
+                            </div>
+                            <div class="p-4 pb-2">
+                                <h3 class="font-display font-bold text-sm text-gdo-navy leading-snug">${v.name}</h3>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${v.specs}</p>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-2">
+                            <button type="button" onclick="chooseFleetVehicle('${v.name.replace(/'/g, "\\'")}')" class="w-full py-2.5 px-3 rounded-xl bg-gdo-bgLight hover:bg-gdo-navy text-gdo-navy hover:text-white border border-slate-200 hover:border-gdo-navy font-display font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+                                <span>Select Vehicle</span>
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function chooseFleetVehicle(vehicleName) {
+            switchPortalTab('apply');
+            resetApplicationForm();
+
+            const benefitSelect = document.getElementById('benefit-type');
+            if (benefitSelect.value === 'Financial Grant (Cash Relief)') {
+                benefitSelect.value = 'Combined Financial & Vehicle Package';
+            }
+            toggleBenefitFields();
+
+            const vehicleSelect = document.getElementById('vehicle-type');
+            vehicleSelect.value = vehicleName;
+
+            document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
+            showToast('2026 Vehicle Attached', `${vehicleName} selected for your application ($0 beneficiary cost).`);
+        }
+
+        // USA & Canada States / Provinces + Sample Registration Helper
+        const usStates = [
+            'Alabama (AL)', 'Alaska (AK)', 'Arizona (AZ)', 'Arkansas (AR)', 'California (CA)',
+            'Colorado (CO)', 'Connecticut (CT)', 'Delaware (DE)', 'District of Columbia (DC)', 'Florida (FL)',
+            'Georgia (GA)', 'Hawaii (HI)', 'Idaho (ID)', 'Illinois (IL)', 'Indiana (IN)',
+            'Iowa (IA)', 'Kansas (KS)', 'Kentucky (KY)', 'Louisiana (LA)', 'Maine (ME)',
+            'Maryland (MD)', 'Massachusetts (MA)', 'Michigan (MI)', 'Minnesota (MN)', 'Mississippi (MS)',
+            'Missouri (MO)', 'Montana (MT)', 'Nebraska (NE)', 'Nevada (NV)', 'New Hampshire (NH)',
+            'New Jersey (NJ)', 'New Mexico (NM)', 'New York (NY)', 'North Carolina (NC)', 'North Dakota (ND)',
+            'Ohio (OH)', 'Oklahoma (OK)', 'Oregon (OR)', 'Pennsylvania (PA)', 'Rhode Island (RI)',
+            'South Carolina (SC)', 'South Dakota (SD)', 'Tennessee (TN)', 'Texas (TX)', 'Utah (UT)',
+            'Vermont (VT)', 'Virginia (VA)', 'Washington (WA)', 'West Virginia (WV)', 'Wisconsin (WI)', 'Wyoming (WY)'
+        ];
+
+        const canadaProvinces = [
+            'Alberta (AB)', 'British Columbia (BC)', 'Manitoba (MB)', 'New Brunswick (NB)',
+            'Newfoundland and Labrador (NL)', 'Northwest Territories (NT)', 'Nova Scotia (NS)',
+            'Nunavut (NU)', 'Ontario (ON)', 'Prince Edward Island (PE)', 'Quebec (QC)',
+            'Saskatchewan (SK)', 'Yukon (YT)'
+        ];
+
+        function updateStateProvinceOptions() {
+            const country = document.getElementById('app-country')?.value || 'United States';
+            const stateSelect = document.getElementById('app-state');
+            const locInput = document.getElementById('app-location');
+            const phoneInput = document.getElementById('app-phone');
+            if (!stateSelect) return;
+
+            const list = country === 'Canada' ? canadaProvinces : usStates;
+            stateSelect.innerHTML = list.map(item => `<option value="${item}">${item}</option>`).join('');
+
+            if (country === 'Canada') {
+                stateSelect.value = 'Ontario (ON)';
+                if (locInput) locInput.placeholder = 'e.g., Toronto, ON M5V 2T6';
+                if (phoneInput) phoneInput.placeholder = '+1 (416) 555-0148';
+            } else {
+                stateSelect.value = 'Texas (TX)';
+                if (locInput) locInput.placeholder = 'e.g., Austin, TX 78701';
+                if (phoneInput) phoneInput.placeholder = '+1 (512) 555-0194';
+            }
+        }
+
+        function fillUsaSampleRegistration() {
+            document.getElementById('app-fullname').value = 'Michael R. Anderson';
+            document.getElementById('app-country').value = 'United States';
+            updateStateProvinceOptions();
+            document.getElementById('app-state').value = 'Texas (TX)';
+            document.getElementById('app-location').value = 'Austin, TX 78701';
+            document.getElementById('app-email').value = 'm.anderson@example.com';
+            document.getElementById('app-phone').value = '+1 (512) 555-0194';
+            document.getElementById('app-statement').value = 'Verified US scam recovery applicant seeking a $75,000 financial recovery grant and a 2026 Ford F-150 Lariat pickup truck to restore family livelihood and independent contracting work in Austin, Texas.';
+            document.getElementById('zero-fee-ack').checked = true;
+            showToast('USA Sample Loaded', 'Filled sample registration for Michael R. Anderson (Austin, TX — United States).');
+        }
+
+        // Post-Submission Popup & Agent Modal Helpers
+        function openSubmissionPopup(caseId) {
+            const idEl = document.getElementById('popup-case-id');
+            if (idEl) idEl.textContent = caseId;
+            document.getElementById('submission-popup-modal')?.classList.remove('hidden');
+        }
+
+        function closeSubmissionPopup() {
+            document.getElementById('submission-popup-modal')?.classList.add('hidden');
+        }
+
+        function openAgentModal() {
+            document.getElementById('agent-contact-modal').classList.remove('hidden');
+        }
+
+        function closeAgentModal() {
+            document.getElementById('agent-contact-modal').classList.add('hidden');
+        }
+
+        function copyAgentDetail(value, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = value;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`${label} Copied`, `${value} has been copied to your clipboard.`);
+        }
+
+        // Sync Grant Amount Select ($15,000 - $300,000) and Range Slider
+        function syncGrantSelectFromSlider() {
+            const val = parseInt(document.getElementById('grant-slider').value, 10);
+            document.getElementById('grant-live-display').textContent = `$${val.toLocaleString()}`;
+
+            const selectEl = document.getElementById('grant-tier');
+            let matched = false;
+            for (const opt of selectEl.options) {
+                if (parseInt(opt.value, 10) === val) {
+                    selectEl.value = opt.value;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) {
+                let customOpt = selectEl.querySelector('option[data-custom="true"]');
+                if (!customOpt) {
+                    customOpt = document.createElement('option');
+                    customOpt.setAttribute('data-custom', 'true');
+                    selectEl.appendChild(customOpt);
+                }
+                customOpt.value = String(val);
+                customOpt.textContent = `$${val.toLocaleString()} — Custom Relief Grant Allocation`;
+                selectEl.value = String(val);
+            }
+        }
+
+        function syncGrantSliderFromSelect() {
+            const val = parseInt(document.getElementById('grant-tier').value, 10);
+            document.getElementById('grant-slider').value = val;
+            document.getElementById('grant-live-display').textContent = `$${val.toLocaleString()}`;
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Animated Impact Counters
+        document.addEventListener('DOMContentLoaded', () => {
+            populateVehicleDropdown();
+            renderFleetCatalog();
+            updateStateProvinceOptions();
+            initShareLink();
+
+            const counters = document.querySelectorAll('.counter');
+            const speed = 1200;
+
+            const animateCounter = (counter) => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                const startTime = performance.now();
+
+                const update = (now) => {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / speed, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(target * eased);
+                    counter.textContent = current.toLocaleString();
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.textContent = target.toLocaleString();
+                    }
+                };
+                requestAnimationFrame(update);
+            };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.35 });
+
+            counters.forEach(c => observer.observe(c));
+        });
+
+        // Filterable Aid Programs & "Select & Apply" Pre-Fill
+        function filterPrograms(category) {
+            document.querySelectorAll('.program-tab').forEach(btn => {
+                const isSelected = btn.getAttribute('data-tab') === category;
+                if (isSelected) {
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    btn.classList.add('bg-gdo-navy', 'text-white', 'shadow-md');
+                } else {
+                    btn.classList.remove('bg-gdo-navy', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                }
+            });
+
+            document.querySelectorAll('.program-card').forEach(card => {
+                const cardCats = card.getAttribute('data-category') || '';
+                if (category === 'all' || cardCats.includes(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function selectAndApply(preset) {
+            switchPortalTab('apply');
+            resetApplicationForm();
+
+            if (preset.category) {
+                const radio = document.querySelector(`input[name="applicant_category"][value="${preset.category}"]`);
+                if (radio) radio.checked = true;
+            }
+            if (preset.benefit) {
+                document.getElementById('benefit-type').value = preset.benefit;
+                toggleBenefitFields();
+            }
+            if (preset.amount) {
+                document.getElementById('grant-tier').value = preset.amount;
+                syncGrantSliderFromSelect();
+            }
+            if (preset.vehicle) {
+                document.getElementById('vehicle-type').value = preset.vehicle;
+            }
+
+            document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
+            showToast('Program Selected', `Application pre-configured for ${preset.benefit}. Complete your details below.`);
+        }
+
+        // Portal Tab Switcher & Dynamic Benefit Fields
+        function switchPortalTab(tab) {
+            const applyTab = document.getElementById('portal-tab-apply');
+            const trackTab = document.getElementById('portal-tab-track');
+            const applyView = document.getElementById('portal-view-apply');
+            const trackView = document.getElementById('portal-view-track');
+
+            if (tab === 'apply') {
+                applyTab.className = 'px-5 sm:px-7 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-gdo-navy text-white shadow';
+                trackTab.className = 'px-5 sm:px-7 py-3 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all text-slate-600 hover:text-gdo-navy';
+                applyView.classList.remove('hidden');
+                trackView.classList.add('hidden');
+            } else {
+                trackTab.className = 'px-5 sm:px-7 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-gdo-navy text-white shadow';
+                applyTab.className = 'px-5 sm:px-7 py-3 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all text-slate-600 hover:text-gdo-navy';
+                trackView.classList.remove('hidden');
+                applyView.classList.add('hidden');
+            }
+        }
+
+        function toggleBenefitFields() {
+            const benefit = document.getElementById('benefit-type').value;
+            const grantWrap = document.getElementById('grant-tier-wrapper');
+            const vehicleWrap = document.getElementById('vehicle-type-wrapper');
+
+            if (benefit === 'Financial Grant (Cash Relief)') {
+                grantWrap.classList.remove('opacity-40', 'pointer-events-none');
+                vehicleWrap.classList.add('opacity-40', 'pointer-events-none');
+            } else if (benefit === 'Vehicle / Car & Truck Allocation') {
+                vehicleWrap.classList.remove('opacity-40', 'pointer-events-none');
+                grantWrap.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                grantWrap.classList.remove('opacity-40', 'pointer-events-none');
+                vehicleWrap.classList.remove('opacity-40', 'pointer-events-none');
+            }
+        }
+
+        // Submit Application & Trigger Immediate Support Verification Popup
+        function submitAidApplication(event) {
+            event.preventDefault();
+
+            const category = document.querySelector('input[name="applicant_category"]:checked').value;
+            const benefit = document.getElementById('benefit-type').value;
+            const grantVal = document.getElementById('grant-tier').value;
+            const vehicleVal = document.getElementById('vehicle-type').value;
+            const fullName = document.getElementById('app-fullname').value.trim();
+            const country = document.getElementById('app-country').value;
+            const stateProv = document.getElementById('app-state').value;
+            const cityZip = document.getElementById('app-location').value.trim();
+            const location = `${cityZip}, ${stateProv} (${country})`;
+
+            let packageSummary = '';
+            if (benefit === 'Financial Grant (Cash Relief)') {
+                packageSummary = `$${parseInt(grantVal, 10).toLocaleString()} Financial Grant`;
+            } else if (benefit === 'Vehicle / Car & Truck Allocation') {
+                packageSummary = `${vehicleVal} Allocation`;
+            } else {
+                packageSummary = `$${parseInt(grantVal, 10).toLocaleString()} Grant + ${vehicleVal}`;
+            }
+
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            const caseId = `GDO-2026-${randomDigits}`;
+            lastGeneratedCaseId = caseId;
+
+            caseRegistry[caseId] = {
+                id: caseId,
+                stage: 2,
+                badge: 'Stage 2: Under US/Canada Committee Review (5–10 Business Days)',
+                applicant: `${fullName} (${cityZip})`,
+                package: packageSummary,
+                hub: `Assigned ${country} Regional Hub (${stateProv})`
+            };
+
+            document.getElementById('generated-case-id').textContent = caseId;
+            document.getElementById('conf-name').textContent = fullName;
+            document.getElementById('conf-location').textContent = location;
+            document.getElementById('conf-category').textContent = category;
+            document.getElementById('conf-package').textContent = packageSummary;
+
+            document.getElementById('aid-application-form').classList.add('hidden');
+            document.getElementById('application-confirmation').classList.remove('hidden');
+
+            openSubmissionPopup(caseId);
+            showToast('Action Required', 'Contact support agent to verify your application.');
+        }
+
+        function resetApplicationForm() {
+            document.getElementById('aid-application-form').reset();
+            document.getElementById('aid-application-form').classList.remove('hidden');
+            document.getElementById('application-confirmation').classList.add('hidden');
+            updateStateProvinceOptions();
+            syncGrantSliderFromSelect();
+            toggleBenefitFields();
+        }
+
+        function copyCaseId() {
+            const text = document.getElementById('generated-case-id').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Case ID Copied', `${text} copied to clipboard.`);
+        }
+
+        function trackGeneratedCase() {
+            switchPortalTab('track');
+            document.getElementById('track-case-input').value = lastGeneratedCaseId;
+            lookupCaseStatus();
+        }
+
+        // Toggle FAQ Accordion Panels
+        function toggleFaqItem(buttonEl) {
+            const panel = buttonEl.nextElementSibling;
+            const icon = buttonEl.querySelector('.fa-chevron-down');
+            if (!panel) return;
+
+            const isHidden = panel.classList.contains('hidden');
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                buttonEl.setAttribute('aria-expanded', 'true');
+                if (icon) icon.classList.add('rotate-180');
+            } else {
+                panel.classList.add('hidden');
+                buttonEl.setAttribute('aria-expanded', 'false');
+                if (icon) icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Case Status Tracker Lookup
+        function loadSampleCase(caseId) {
+            document.getElementById('track-case-input').value = caseId;
+            lookupCaseStatus();
+        }
+
+        function lookupCaseStatus() {
+            const rawId = (document.getElementById('track-case-input')?.value || '').trim().toUpperCase();
+            if (!rawId) {
+                showToast('Enter Case ID', 'Please enter a valid Case Reference ID (e.g., GDO-2026-8492).');
+                return;
+            }
+
+            const record = caseRegistry[rawId];
+            if (!record) {
+                showToast('Case Not Found', `No record found for "${rawId}". Contact our support agent to verify your Case Reference ID.`);
+                return;
+            }
+
+            document.getElementById('track-display-id').textContent = record.id;
+            document.getElementById('track-status-badge').textContent = record.badge;
+            document.getElementById('track-applicant').textContent = record.applicant;
+            document.getElementById('track-package').textContent = record.package;
+            document.getElementById('track-hub').textContent = record.hub;
+
+            const step3Card = document.getElementById('step-3-card');
+            const step3Icon = document.getElementById('step-3-icon');
+            const step3Label = document.getElementById('step-3-label');
+            const step4Card = document.getElementById('step-4-card');
+            const step4Icon = document.getElementById('step-4-icon');
+            const step4Label = document.getElementById('step-4-label');
+
+            if (record.stage >= 3) {
+                step3Card.className = 'timeline-step bg-white p-4 rounded-xl border-2 border-gdo-teal';
+                step3Icon.className = 'w-7 h-7 rounded-full bg-gdo-teal text-white text-xs font-bold flex items-center justify-center';
+                step3Icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                step3Label.className = 'text-[11px] font-bold text-gdo-teal';
+                step3Label.textContent = 'Completed';
+
+                step4Card.className = 'timeline-step bg-white p-4 rounded-xl border-2 border-gdo-gold';
+                step4Icon.className = 'w-7 h-7 rounded-full bg-gdo-gold text-gdo-navyDark text-xs font-bold flex items-center justify-center';
+                step4Icon.textContent = '4';
+                step4Label.className = 'text-[11px] font-bold text-amber-700';
+                step4Label.textContent = 'Scheduled';
+            } else {
+                step3Card.className = 'timeline-step bg-white p-4 rounded-xl border border-slate-200 opacity-75';
+                step3Icon.className = 'w-7 h-7 rounded-full bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center';
+                step3Icon.textContent = '3';
+                step3Label.className = 'text-[11px] font-bold text-slate-500';
+                step3Label.textContent = 'Pending Verification';
+
+                step4Card.className = 'timeline-step bg-white p-4 rounded-xl border border-slate-200 opacity-75';
+                step4Icon.className = 'w-7 h-7 rounded-full bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center';
+                step4Icon.textContent = '4';
+                step4Label.className = 'text-[11px] font-bold text-slate-500';
+                step4Label.textContent = 'Awaiting Approval';
+            }
+
+            showToast('Case Status Loaded', `Displaying live timeline for ${record.id}.`);
+        }
+
+        // Regional Relief & Vehicle Distribution Hubs Switcher
+        const regionalHubData = {
+            us_northeast: {
+                badge: 'Northeast & Mid-Atlantic USA',
+                office: 'New York, Newark, Philadelphia & Boston Hubs',
+                address: 'Primary Mobility Depots: Newark Port Logistics Yard, NJ • Queens Relief Center, NY • Boston Metro Hub, MA',
+                photo: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80',
+                quota: '$155.0M',
+                vehicles: '125',
+                turnaround: '5 Days',
+                description: 'Delivering rapid wire/crypto-fraud restitution ($15,000 – $300,000), housing stabilization grants, and brand-new 2026 pickup trucks, cargo vans, SUVs, and sedans across NY, NJ, PA, MA, CT, MD, and Washington D.C.',
+                services: [
+                    '<strong>Direct USD ACH &amp; Fedwire Settlement:</strong> Same-day bank release ($15,000 – $300,000) upon committee approval.',
+                    '<strong>2026 Fleet Stock:</strong> 45 Pickup &amp; Commercial Trucks, 45 Hybrid SUVs, and 35 Sedans ready for immediate handover.',
+                    '<strong>DMV Title &amp; Registration Included:</strong> Clean 2026 title, plates, and 12-month comprehensive coverage included free.'
+                ]
+            },
+            us_southeast: {
+                badge: 'Southeast & Gulf Coast USA',
+                office: 'Atlanta, Miami, Dallas & Houston Hubs',
+                address: 'Primary Mobility Depots: Dallas-Fort Worth Fleet Depot, TX • Atlanta Perimeter Center, GA • Miami Logistics Hub, FL',
+                photo: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=80',
+                quota: '$148.0M',
+                vehicles: '115',
+                turnaround: '5 Days',
+                description: 'Supporting scam victims and low-income working families across TX, FL, GA, NC, SC, TN, and LA with direct USD grants ($15,000 – $300,000) and 2026 heavy-duty pickup trucks, commercial box trucks, SUVs, and sedans.',
+                services: [
+                    '<strong>Same-Day US Bank ACH &amp; Wire Payout:</strong> Zero-deduction direct financial relief transfers ($15,000 – $300,000).',
+                    '<strong>2026 Fleet Stock:</strong> 50 Heavy-Duty Pickup &amp; Commercial Trucks, 35 Family SUVs, and 30 Hybrid Sedans in stock.',
+                    '<strong>State DMV Transfer Desk:</strong> Full TX, FL, GA, and NC title transfer and temporary tags issued on-site.'
+                ]
+            },
+            us_west: {
+                badge: 'Midwest & West Coast USA',
+                office: 'Chicago, Los Angeles, Phoenix & Seattle Hubs',
+                address: 'Primary Mobility Depots: Ontario Distribution Yard, CA • O’Hare Corridor Center, IL • Phoenix &amp; Seattle Hubs',
+                photo: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80',
+                quota: '$132.0M',
+                vehicles: '105',
+                turnaround: '6 Days',
+                description: 'Assisting fraud victims and underprivileged households across CA, IL, AZ, WA, OR, CO, OH, and MI with $15,000 – $300,000 recovery grants and 2026 electric/hybrid trucks, SUVs, and sedans.',
+                services: [
+                    '<strong>Direct USD Bank Settlement:</strong> Verified electronic transfer within 24 hours of committee sign-off.',
+                    '<strong>2026 Fleet Stock:</strong> 40 Pickup &amp; Utility Trucks, 35 AWD SUVs, and 30 Hybrid/EV Sedans ready for delivery.',
+                    '<strong>Home Delivery Option:</strong> Free flatbed carrier delivery available for approved US applicants over 100 miles from a depot.'
+                ]
+            },
+            canada: {
+                badge: 'Canada Regional Hubs',
+                office: 'Toronto, Vancouver, Calgary & Montreal Hubs',
+                address: 'Primary Mobility Depots: Mississauga Fleet Center, ON • Richmond Hub, BC • Calgary, AB &amp; Laval, QC',
+                photo: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80',
+                quota: '$95.0M',
+                vehicles: '70',
+                turnaround: '6 Days',
+                description: 'Providing cyber-fraud financial restitution ($15,000 – $300,000), family housing grants, and winter-ready AWD 2026 pickup trucks, cargo vans, SUVs, and sedans across all 10 Canadian provinces and 3 territories.',
+                services: [
+                    '<strong>Direct CAD / USD EFT &amp; Wire Transfer:</strong> Zero-fee deposit to any major Canadian bank or credit union.',
+                    '<strong>2026 AWD Fleet Stock:</strong> 30 Winter-Spec 4x4 Pickup &amp; Cargo Trucks, 25 AWD SUVs, and 15 AWD Sedans.',
+                    '<strong>Provincial Licensing &amp; Bilingual Support:</strong> Full ServiceOntario, ICBC, SAAQ, and Alberta registry support in English &amp; French.'
+                ]
+            }
+        };
+
+        function selectRegion(regionKey) {
+            const data = regionalHubData[regionKey];
+            if (!data) return;
+
+            document.querySelectorAll('.region-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-region') === regionKey;
+                if (isSelected) {
+                    btn.className = 'region-btn active px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-gdo-gold text-gdo-navyDark shadow';
+                } else {
+                    btn.className = 'region-btn px-4 py-2.5 rounded-xl font-display font-semibold text-xs sm:text-sm transition-all text-slate-200 hover:text-white hover:bg-white/10';
+                }
+            });
+
+            document.getElementById('hub-region-badge').textContent = data.badge;
+            document.getElementById('hub-office-title').textContent = data.office;
+            document.getElementById('hub-address').textContent = data.address;
+            document.getElementById('hub-photo').src = data.photo;
+            document.getElementById('hub-stat-quota').textContent = data.quota;
+            document.getElementById('hub-stat-vehicles').textContent = data.vehicles;
+            document.getElementById('hub-stat-turnaround').textContent = data.turnaround;
+            document.getElementById('hub-description').textContent = data.description;
+
+            document.getElementById('hub-services-list').innerHTML = data.services.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-gdo-teal mt-1"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+        }
+
+        // Eligibility Modal & Toast Notification
+        function openEligibilityModal() {
+            document.getElementById('eligibility-modal').classList.remove('hidden');
+            evaluateEligibility();
+        }
+
+        function closeEligibilityModal() {
+            document.getElementById('eligibility-modal').classList.add('hidden');
+        }
+
+        function evaluateEligibility() {
+            const sit = document.getElementById('elig-situation').value;
+            const need = document.getElementById('elig-need').value;
+            const textEl = document.getElementById('elig-result-text');
+
+            let grantInfo = need === 'car'
+                ? 'a zero-cost Heavy-Duty Pickup Truck, Cargo Truck, Passenger Sedan, or Family SUV with full ownership title'
+                : need === 'cash'
+                ? '$15,000 up to $300,000 in non-repayable Financial Recovery Grants via direct bank transfer'
+                : '$15,000 up to $300,000 in Financial Recovery Grants plus a zero-cost Pickup Truck, Cargo Truck, Sedan, or SUV';
+
+            let docInfo = sit === 'scam'
+                ? 'Required documents: Valid ID and a scam incident report or bank loss record.'
+                : sit === 'lowincome'
+                ? 'Required documents: Valid ID and basic household hardship attestation.'
+                : 'Required documents: Valid ID, scam incident summary, and household hardship attestation.';
+
+            textEl.textContent = `You are eligible to apply for ${grantInfo}. ${docInfo} Zero application or clearance fees apply.`;
+        }
+
+        function proceedFromEligibility() {
+            const sit = document.getElementById('elig-situation').value;
+            const need = document.getElementById('elig-need').value;
+            closeEligibilityModal();
+
+            const categoryMap = {
+                scam: 'Scam Victim Relief',
+                lowincome: 'Underprivileged / Low-Income Support',
+                both: 'Both'
+            };
+            const benefitMap = {
+                cash: 'Financial Grant (Cash Relief)',
+                car: 'Vehicle / Car & Truck Allocation',
+                combined: 'Combined Financial & Vehicle Package'
+            };
+
+            selectAndApply({
+                category: categoryMap[sit],
+                benefit: benefitMap[need]
+            });
+        }
+
+        let toastTimer;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast-notification');
+            toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }
+
+        // Share Link Configurator (Defaults to globaldevelopmentorg)
+        function initShareLink() {
+            const input = document.getElementById('share-link-input');
+            if (!input) return;
+            try {
+                const saved = localStorage.getItem(SHARE_LINK_STORAGE_KEY);
+                input.value = saved && saved.trim() ? saved.trim() : DEFAULT_SHARE_LINK;
+            } catch (e) {
+                input.value = DEFAULT_SHARE_LINK;
+            }
+        }
+
+        function saveCustomShareLink() {
+            const input = document.getElementById('share-link-input');
+            if (!input) return;
+            const val = input.value.trim();
+            try {
+                if (val) {
+                    localStorage.setItem(SHARE_LINK_STORAGE_KEY, val);
+                } else {
+                    localStorage.removeItem(SHARE_LINK_STORAGE_KEY);
+                }
+            } catch (e) {
+                // Ignore storage quota or privacy mode errors
+            }
+        }
+
+        function copyShareLink() {
+            const input = document.getElementById('share-link-input');
+            if (!input) return;
+            const linkToCopy = input.value.trim() || DEFAULT_SHARE_LINK;
+            input.value = linkToCopy;
+            saveCustomShareLink();
+
+            const tempInput = document.createElement('input');
+            tempInput.value = linkToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Share Link Copied', `${linkToCopy} has been copied to your clipboard.`);
+        }
+
+        function resetShareLinkToDefault() {
+            const input = document.getElementById('share-link-input');
+            if (!input) return;
+            input.value = DEFAULT_SHARE_LINK;
+            saveCustomShareLink();
+            showToast('Share Link Reset', `Restored share link to ${DEFAULT_SHARE_LINK}.`);
+        }
+    </script>
+</body>
+</html>
